@@ -88,7 +88,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
   padding: 2.2rem;
-  width: min(420px, 100%);
+  width: min(400px, 100%);
   display: grid;
   gap: 1rem;
 }
@@ -160,6 +160,10 @@ header.topbar {
   font-weight: 600;
 }
 .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--grn); box-shadow: 0 0 0 3px var(--grn-bg); }
+.dot-cloud { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+.dot-cloud.ok { background: var(--grn); box-shadow: 0 0 0 3px var(--grn-bg); }
+.dot-cloud.syncing { background: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg); }
+.dot-cloud.err { background: var(--red); box-shadow: 0 0 0 3px var(--red-bg); }
 .sim-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 main { padding: 1.5rem 1.6rem 2.5rem; max-width: 1440px; width: 100%; margin: 0 auto; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
@@ -238,7 +242,7 @@ tr:hover td { background: #fafbfd; }
   border-radius: 12px;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-lg);
-  width: min(500px, 100%);
+  width: min(520px, 100%);
   padding: 1.4rem;
   display: grid;
   gap: .9rem;
@@ -301,16 +305,14 @@ footer.app-foot {
       <h1 id="lname">Grupo CCM</h1>
       <div class="mut">Corporación Corbacho Martínez · Consejo y Presidencia</div>
     </div>
-    <label class="fld">Usuario corporativo
-      <input id="u" placeholder="admin" autocomplete="username">
+    <label class="fld">Usuario
+      <input id="u" autocomplete="username" required>
     </label>
     <label class="fld">Clave de acceso
-      <input id="p" type="password" placeholder="••••" autocomplete="current-password">
+      <input id="p" type="password" autocomplete="current-password" required>
     </label>
-    <button type="submit" style="justify-content:center;padding:.65rem">Acceder al Portal Ejecutivo</button>
-    <button type="button" class="g" style="justify-content:center" onclick="quickDemo()">Acceso rápido de demostración</button>
+    <button type="submit" style="justify-content:center;padding:.65rem">Entrar</button>
     <div id="err" class="dn" style="font-size:.83rem;text-align:center"></div>
-    <div class="mut" style="text-align:center">Credenciales por defecto: <b>admin</b> / <b>1234</b></div>
   </form>
 </div>
 
@@ -348,6 +350,10 @@ footer.app-foot {
           <span>Caja viva:</span>
           <strong id="live-cash">0 €</strong>
         </div>
+        <div class="ticker-pill" style="cursor:pointer" onclick="go('aj')" title="Configurar sincronización entre ordenador y móvil">
+          <span class="dot-cloud" id="cloud-dot"></span>
+          <span id="cloud-txt">Solo local</span>
+        </div>
       </div>
       <div class="sim-controls">
         <span class="mut">Flujo en vivo:</span>
@@ -378,29 +384,39 @@ footer.app-foot {
 <div id="toast"></div>
 
 <script>
-const K = 'ccm_holding_v2';
+const K = 'ccm_holding_v4';
+const CLOUD_URL_KEY = 'ccm_firebase_url_v1';
+const CLOUD_KEY_KEY = 'ccm_firebase_secret_v1';
+
+// Limpieza única de almacenamiento previo para iniciar limpio con admin / 1234
+if (!localStorage.getItem('ccm_reset_v4_done')) {
+  localStorage.removeItem('ccm_holding_v3');
+  localStorage.removeItem('ccm_holding_v2');
+  localStorage.removeItem('holding_v1');
+  sessionStorage.clear();
+  localStorage.setItem('ccm_reset_v4_done', '1');
+}
+
 const $ = s => document.querySelector(s);
 const eur = n => Math.round(n).toLocaleString('es-ES') + ' €';
 
-/* MONOGRAMA GEOMÉTRICO CCM (OPCIÓN 2 ELEGIDA) */
+/* MONOGRAMA GEOMÉTRICO CCM */
 function logoCCM(size = 44, lightBg = true) {
   const navy = lightBg ? '#0f172a' : '#ffffff';
   const gold = '#b48a28';
   const bg = lightBg ? '#f8fafc' : '#1e293b';
   return `<svg width="${size}" height="${size}" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;background:${bg};border:1px solid ${lightBg?'#e2e8f0':'rgba(255,255,255,.15)'};flex-shrink:0">
-    <!-- C1 -->
     <path d="M40 22 A20 20 0 1 0 40 58" stroke="${navy}" stroke-width="8.5" stroke-linecap="butt"/>
     <path d="M40 22 A20 20 0 1 0 40 58" stroke="${gold}" stroke-width="2.4" stroke-linecap="butt"/>
-    <!-- C2 conectada a M -->
     <path d="M68 22 A20 20 0 1 0 68 58 L74 52" stroke="${navy}" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="miter"/>
     <path d="M68 22 A20 20 0 1 0 68 58 L74 52" stroke="${gold}" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <!-- M -->
     <path d="M74 60 V22 L90 42 L106 22 V60" stroke="${navy}" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="miter"/>
     <path d="M74 60 V22 L90 42 L106 22 V60" stroke="${gold}" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
   </svg>`;
 }
 
 const def = () => ({
+  updatedAt: 0,
   name: 'Grupo CCM',
   fullName: 'Corporación Corbacho Martínez',
   ceo: 'Gorka Corbacho Martínez',
@@ -487,13 +503,7 @@ const def = () => ({
       subj: 'Revisión estratégica del cierre trimestral y expansión',
       date: 'Hoy · 09:45',
       unread: true,
-      body: 'Gorka,
-
-He revisado con Carmen Ibáñez los números preliminares de Siderúrgica Corbacho y Supermercados CCM. Vamos por encima de presupuesto. Quiero que esta semana lideres la reunión con tu gabinete para definir qué adquisiciones vamos a priorizar el próximo trimestre.
-
-Un abrazo,
-Lorenzo Martínez González
-Presidente · Grupo CCM'
+      body: 'Gorka,\n\nHe revisado con Carmen Ibáñez los números preliminares de Siderúrgica Corbacho y Supermercados CCM. Vamos por encima de presupuesto. Quiero que esta semana lideres la reunión con tu gabinete para definir qué adquisiciones vamos a priorizar el próximo trimestre.\n\nUn abrazo,\nLorenzo Martínez González\nPresidente · Grupo CCM'
     },
     {
       id: 2,
@@ -503,13 +513,7 @@ Presidente · Grupo CCM'
       subj: 'Posición de liquidez y propuesta de inversión en Energía',
       date: 'Ayer · 17:20',
       unread: true,
-      body: 'Estimado Subpresidente,
-
-La caja consolidada supera ya los 197 millones de euros tras los cobros de infraestructuras. Álvaro Montoro nos ha presentado una operación fotovoltaica muy rentable. Quedo a tu disposición para presentarte el dossier financiero cuando me indiques.
-
-Atentamente,
-Carmen Ibáñez Roldán
-CFO · Grupo CCM'
+      body: 'Estimado Subpresidente,\n\nLa caja consolidada supera ya los 197 millones de euros tras los cobros de infraestructuras. Álvaro Montoro nos ha presentado una operación fotovoltaica muy rentable. Quedo a tu disposición para presentarte el dossier financiero cuando me indiques.\n\nAtentamente,\nCarmen Ibáñez Roldán\nCFO · Grupo CCM'
     },
     {
       id: 3,
@@ -519,13 +523,7 @@ CFO · Grupo CCM'
       subj: 'Cuadrante semanal de protección y cobertura de turnos',
       date: 'Hace 2 días',
       unread: false,
-      body: 'Subpresidente,
-
-Le confirmo que su cobertura personal 24h está garantizada con un escolta asignado en cada franja (Mañana, Tarde y Noche) mientras Nuria Palacios disfruta de su libranza y Óscar Rey está de vacaciones.
-
-Un saludo,
-Sergio Marín
-Jefe de Seguridad · Grupo CCM'
+      body: 'Subpresidente,\n\nLe confirmo que su cobertura personal 24h está garantizada con un escolta asignado en cada franja (Mañana, Tarde y Noche) mientras Nuria Palacios disfruta de su libranza y Óscar Rey está de vacaciones.\n\nUn saludo,\nSergio Marín\nJefe de Seguridad · Grupo CCM'
     }
   ]
 });
@@ -535,8 +533,91 @@ let V = 'panel';
 let simRunning = true;
 let simSpeed = 1;
 let selectedMailId = S.mails[0]?.id || null;
+let pushTimer = null;
 
-const save = () => localStorage.setItem(K, JSON.stringify(S));
+/* MOTOR DE SINCRONIZACIÓN EN LA NUBE (FIREBASE REALTIME DATABASE) */
+function getCloudConfig() {
+  const url = (localStorage.getItem(CLOUD_URL_KEY) || '').trim().replace(/\/+$/, '');
+  const secret = (localStorage.getItem(CLOUD_KEY_KEY) || '').trim();
+  return { url, secret };
+}
+
+function cloudEndpoint() {
+  const { url, secret } = getCloudConfig();
+  if (!url) return '';
+  return `${url}/grupo_ccm_state.json${secret ? '?auth=' + encodeURIComponent(secret) : ''}`;
+}
+
+function setCloudBadge(status, label) {
+  const dot = $('#cloud-dot');
+  const txt = $('#cloud-txt');
+  if (!dot || !txt) return;
+  dot.className = 'dot-cloud ' + status;
+  txt.textContent = label;
+}
+
+async function pullFromCloud(silent = false) {
+  const ep = cloudEndpoint();
+  if (!ep) {
+    setCloudBadge('', 'Solo local');
+    return false;
+  }
+  setCloudBadge('syncing', 'Sincronizando...');
+  try {
+    const res = await fetch(ep, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const remote = await res.json();
+    if (remote && typeof remote === 'object' && remote.user) {
+      if ((remote.updatedAt || 0) > (S.updatedAt || 0)) {
+        S = { ...def(), ...remote };
+        localStorage.setItem(K, JSON.stringify(S));
+        syncNames();
+        if (sessionStorage.getItem('ccm_ok')) go();
+        if (!silent) toast('Datos actualizados desde la nube');
+      }
+    } else if ((S.updatedAt || 0) > 0 || S.user !== 'admin') {
+      await pushToCloud(true);
+    }
+    setCloudBadge('ok', 'Nube activa');
+    return true;
+  } catch (e) {
+    setCloudBadge('err', 'Error nube');
+    if (!silent) toast('No se pudo conectar con la nube. Revisa la URL en Ajustes.');
+    return false;
+  }
+}
+
+async function pushToCloud(silent = true) {
+  const ep = cloudEndpoint();
+  if (!ep) return;
+  setCloudBadge('syncing', 'Guardando...');
+  try {
+    const res = await fetch(ep, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(S)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    setCloudBadge('ok', 'Nube activa');
+    if (!silent) toast('Sincronizado en la nube correctamente');
+  } catch (e) {
+    setCloudBadge('err', 'Error nube');
+    if (!silent) toast('Error al subir datos a la nube');
+  }
+}
+
+function scheduleCloudPush() {
+  if (!cloudEndpoint()) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => pushToCloud(true), 900);
+}
+
+const save = (syncCloud = true) => {
+  S.updatedAt = Date.now();
+  localStorage.setItem(K, JSON.stringify(S));
+  if (syncCloud) scheduleCloudPush();
+};
+
 const toast = msg => {
   const el = $('#toast');
   el.textContent = msg;
@@ -556,7 +637,7 @@ const NAV = [
   ['esc', 'Escoltas y Turnos'],
   ['mail', 'Correo IA (Gemini)'],
   ['tram', 'Trámites'],
-  ['aj', 'Ajustes']
+  ['aj', 'Ajustes y Nube']
 ];
 
 const tot = () => ({
@@ -1029,8 +1110,37 @@ const VW = {
   },
 
   aj() {
+    const cfg = getCloudConfig();
     return `
       <div class="grid-2">
+        <div class="card form-grid" style="border-top:3px solid var(--gold)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>Sincronización en la Nube (Ordenador ↔ Móvil)</h3>
+            <span class="pill ${cfg.url ? 'ok' : 'warn'}">${cfg.url ? 'Conectado' : 'Sin configurar'}</span>
+          </div>
+          <p class="mut">Conecta una base de datos gratuita de <strong>Firebase Realtime Database</strong> para que tu usuario, contraseña, negocios, cuentas, escoltas y correos se sincronicen automáticamente entre tu ordenador y tu móvil.</p>
+          <label class="fld">URL de Firebase Realtime Database
+            <input id="fb-url" value="${cfg.url}" placeholder="https://tu-proyecto-default-rtdb.europe-west1.firebasedatabase.app">
+          </label>
+          <label class="fld">Token / Secreto de acceso (opcional, solo si tu base no está en modo prueba)
+            <input id="fb-sec" type="password" value="${cfg.secret}" placeholder="Opcional">
+          </label>
+          <div class="tb" style="margin:0">
+            <button class="gold" onclick="connectCloud()">Conectar y sincronizar</button>
+            <button class="g" onclick="pullFromCloud(false)">Traer de la nube</button>
+            <button class="g" onclick="pushToCloud(false)">Subir a la nube</button>
+            ${cfg.url ? `<button class="r" onclick="disconnectCloud()">Desconectar</button>` : ''}
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:.75rem;margin-top:.25rem">
+            <div class="mut" style="margin-bottom:.5rem"><strong>Copia de seguridad manual (JSON):</strong></div>
+            <div class="tb" style="margin:0">
+              <button class="sm g" onclick="exportBackup()">Exportar archivo de respaldo</button>
+              <button class="sm g" onclick="$('#imp-file').click()">Importar archivo</button>
+              <input id="imp-file" type="file" accept=".json" style="display:none" onchange="importBackup(event)">
+            </div>
+          </div>
+        </div>
+
         <div class="card form-grid">
           <h3>Identidad y Acceso al Portal</h3>
           <label class="fld">Nombre corto del Holding<input id="a1" value="${S.name}"></label>
@@ -1040,27 +1150,74 @@ const VW = {
             <label class="fld">Usuario<input id="a3" value="${S.user}"></label>
             <label class="fld">Nueva contraseña<input id="a4" type="password" placeholder="Dejar vacía para mantener"></label>
           </div>
-          <div class="tb" style="margin-top:.5rem">
+          <div class="tb" style="margin-top:.25rem">
             <button onclick="saveSet()">Guardar ajustes</button>
             <button class="r" onclick="resetAll()">Restablecer datos de fábrica</button>
           </div>
-        </div>
-        <div class="card form-grid">
-          <h3>Integración Google Gemini AI (Correo Corporativo)</h3>
-          <p class="mut">Introduce tu clave de API de Google AI Studio para que los directivos, miembros del gabinete y Presidencia respondan dinámicamente a tus mensajes.</p>
+
+          <h3 style="margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--line)">Google Gemini AI (Correo Corporativo)</h3>
           <label class="fld">Google Gemini API Key
             <input id="a5" type="password" value="${S.geminiKey || ''}" placeholder="AIzaSy...">
           </label>
           <div>
-            <button class="gold" onclick="S.geminiKey=$('#a5').value.trim();save();toast('Clave de Gemini AI guardada')">Guardar clave IA</button>
+            <button class="g" onclick="S.geminiKey=$('#a5').value.trim();save();toast('Clave de Gemini AI guardada')">Guardar clave IA</button>
           </div>
-          <div class="mut">La clave se guarda únicamente en el almacenamiento local de tu navegador.</div>
         </div>
       </div>`;
   }
 };
 
-/* MODALES SIN VENTANAS RARAS */
+/* ACCIONES DE SINCRONIZACIÓN EN LA NUBE */
+async function connectCloud() {
+  const url = $('#fb-url').value.trim().replace(/\/+$/, '');
+  const sec = $('#fb-sec').value.trim();
+  if (!url || !url.startsWith('https://')) {
+    return toast('Introduce una URL válida de Firebase (https://...)');
+  }
+  localStorage.setItem(CLOUD_URL_KEY, url);
+  localStorage.setItem(CLOUD_KEY_KEY, sec);
+  const ok = await pullFromCloud(false);
+  if (ok) go('aj');
+}
+
+function disconnectCloud() {
+  localStorage.removeItem(CLOUD_URL_KEY);
+  localStorage.removeItem(CLOUD_KEY_KEY);
+  setCloudBadge('', 'Solo local');
+  go('aj');
+  toast('Sincronización en la nube desconectada');
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `grupo-ccm-respaldo-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('Archivo de respaldo descargado');
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed.user || !parsed.neg) throw new Error('Formato inválido');
+      S = { ...def(), ...parsed };
+      save();
+      syncNames();
+      go();
+      toast('Datos importados correctamente');
+    } catch {
+      toast('El archivo seleccionado no es válido');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* MODALES */
 function openModal(html) {
   $('#modal-box').innerHTML = html;
   $('#modal-bg').style.display = 'grid';
@@ -1308,11 +1465,7 @@ async function sendMailAI() {
   let replyText = '';
   if (S.geminiKey) {
     try {
-      const prompt = `Eres ${toName}, ${toRole} en Grupo CCM (Corporación Corbacho Martínez), un gran holding empresarial español del IBEX 35 presidido por Lorenzo Martínez González, cuyo Subpresidente y heredero es ${S.ceo}. Responde de forma profesional, natural, ejecutiva y en español al siguiente correo electrónico que te acaba de enviar ${S.ceo}.
-
-Asunto: ${subj}
-Mensaje de ${S.ceo}:
-${body}`;
+      const prompt = `Eres ${toName}, ${toRole} en Grupo CCM (Corporación Corbacho Martínez), un gran holding empresarial español del IBEX 35 presidido por Lorenzo Martínez González, cuyo Subpresidente y heredero es ${S.ceo}. Responde de forma profesional, natural, ejecutiva y en español al siguiente correo electrónico que te acaba de enviar ${S.ceo}.\n\nAsunto: ${subj}\nMensaje de ${S.ceo}:\n${body}`;
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(S.geminiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1326,15 +1479,7 @@ ${body}`;
   }
 
   if (!replyText) {
-    replyText = `Estimado ${S.ceo},
-
-He recibido tu correo sobre "${subj}". Me pongo de inmediato a coordinar con mi equipo las acciones necesarias y te reporto los avances hoy mismo.
-
-(Nota: Configura tu API Key de Google Gemini en "Correo IA" o "Ajustes" para recibir respuestas personalizadas generadas por IA).
-
-Un cordial saludo,
-${toName}
-${toRole} · Grupo CCM`;
+    replyText = `Estimado ${S.ceo},\n\nHe recibido tu correo sobre "${subj}". Me pongo de inmediato a coordinar con mi equipo las acciones necesarias y te reporto los avances hoy mismo.\n\n(Nota: Configura tu API Key de Google Gemini en "Correo IA" o "Ajustes" para recibir respuestas personalizadas generadas por IA).\n\nUn cordial saludo,\n${toName}\n${toRole} · Grupo CCM`;
   }
 
   const newId = Date.now();
@@ -1346,10 +1491,7 @@ ${toRole} · Grupo CCM`;
     subj: 'Re: ' + subj,
     date: 'Ahora mismo',
     unread: true,
-    body: replyText + `
-
---- Mensaje original de ${S.ceo} ---
-${body}`
+    body: replyText + `\n\n--- Mensaje original de ${S.ceo} ---\n${body}`
   });
   selectedMailId = newId;
   closeModal();
@@ -1416,7 +1558,7 @@ function saveSet() {
 function resetAll() {
   openModal(`
     <h3>Restablecer Portal CCM</h3>
-    <p>Se restaurarán todas las divisiones, cuentas, escoltas y correos al estado inicial.</p>
+    <p>Se restaurarán todas las divisiones, cuentas, escoltas y correos al estado inicial (usuario <strong>admin</strong> y clave <strong>1234</strong>).</p>
     <div class="tb" style="justify-content:flex-end;margin:0">
       <button class="g" onclick="closeModal()">Cancelar</button>
       <button class="r" onclick="S=def();save();syncNames();closeModal();go('panel');toast('Datos restablecidos')">Restablecer</button>
@@ -1454,9 +1596,9 @@ function setSpeed(sp) {
   toast(`Velocidad de simulación: ${sp}x`);
 }
 
+// Tick de simulación financiera
 setInterval(() => {
   if (!sessionStorage.getItem('ccm_ok') || !simRunning) return;
-  // Movimiento bursátil
   S.tick = Math.max(5, S.tick + (Math.random() - 0.485) * 0.14);
   const diff = ((S.tick - S.tickBase) / S.tickBase) * 100;
   $('#tick').textContent = S.tick.toFixed(2).replace('.', ',') + ' €';
@@ -1464,7 +1606,6 @@ setInterval(() => {
   chg.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(2).replace('.', ',') + '%';
   chg.className = diff >= 0 ? 'up' : 'dn';
 
-  // Movimiento continuo de caja
   const activeNegs = S.neg.filter(n => n.st === 'Activo');
   if (activeNegs.length) {
     const pick = activeNegs[Math.floor(Math.random() * activeNegs.length)];
@@ -1489,11 +1630,12 @@ setInterval(() => {
   save();
 }, 2600);
 
+// Comprobación periódica de cambios remotos desde otro dispositivo (cada 10s)
+setInterval(() => {
+  if (cloudEndpoint()) pullFromCloud(true);
+}, 10000);
+
 /* LOGIN */
-function quickDemo() {
-  sessionStorage.setItem('ccm_ok', '1');
-  show();
-}
 function logout() {
   sessionStorage.removeItem('ccm_ok');
   show();
@@ -1508,8 +1650,9 @@ function show() {
     go();
   }
 }
-$('#lf').onsubmit = e => {
+$('#lf').onsubmit = async e => {
   e.preventDefault();
+  if (cloudEndpoint()) await pullFromCloud(true);
   if ($('#u').value.trim() === S.user && $('#p').value === S.pass) {
     sessionStorage.setItem('ccm_ok', '1');
     $('#p').value = '';
@@ -1520,7 +1663,11 @@ $('#lf').onsubmit = e => {
   }
 };
 
-show();
+// Arranque inicial: sincronizar si hay nube configurada
+(async () => {
+  if (cloudEndpoint()) await pullFromCloud(true);
+  show();
+})();
 </script>
 </body>
 </html>
