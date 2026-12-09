@@ -14,3 +14,6 @@ Simulador de gestión de un holding del IBEX 35: negocios, directores, plantilla
 ## Publicar en GitHub Pages
 1. Sube `index.html` y `README.md` a un repositorio.
 2. Settings → Pages → rama `main`, carpeta `/ (root)` → Save.
+
+## Novedades (tanda 5)
+Crisis económicas, huelgas y convenios, inspecciones de Hacienda, escándalos, riesgo político, OPAs hostiles de fondos rivales, seguros y asesoría, proyectos e I+D, sucursales en el extranjero, fusiones y escisiones, lujo y propiedades, cartera de acciones de competidores, evolución del patrimonio y registro de decisiones.
