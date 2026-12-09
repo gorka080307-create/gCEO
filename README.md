@@ -1,40 +1,47 @@
-# Grupo CCM — Corporación Corbacho Martínez
+# Grupo CCM · Portal Ejecutivo (IBEX 35 · Holding)
 
-Portal ejecutivo de gestión integral de un holding empresarial cotizado en el IBEX 35, diseñado con estética corporativa clara, monograma geométrico **CCM** en azul marino y dorado, analítica financiera en tiempo real, sincronización en la nube entre dispositivos y cliente de correo interno impulsado por **Google Gemini AI**.
+Aplicación web interactiva de gestión corporativa, tesorería consolidada, fiscalidad ejecutiva y simulación operativa en **tiempo real (`1x`)** para **Corporación Corbacho Martínez (Grupo CCM)**.
+
+---
 
 ## Características principales
 
-- **Identidad Corporativa CCM:** Monograma vectorial en doble trazo paralelo azul marino (`#0f172a`) y dorado (`#b48a28`) integrado en la pantalla de bloqueo, barra lateral y pie de página.
-- **Acceso Privado:** Pantalla de inicio limpia con autenticación mediante usuario y clave de acceso (`admin` / `1234` por defecto, personalizables desde **Ajustes**).
-- **Sincronización en la Nube (Ordenador ↔ Móvil):**
-  - Soporta sincronización automática en tiempo real mediante **Firebase Realtime Database** (gratuita y sin servidor).
-  - Basta con pegar la URL de tu base de datos Firebase en **Ajustes → Sincronización en la Nube** una sola vez en cada dispositivo para que todos los cambios (usuario, contraseña, negocios, cuentas, escoltas, correos y trámites) se guarden y sincronicen al instante entre tu ordenador y tu móvil.
-  - Además, incluye exportación e importación rápida de copia de seguridad en JSON.
-- **Panel Ejecutivo y Gráficos Interactivos:**
-  - Cotización bursátil IBEX 35 de `CCM.MC` con actualización dinámica.
-  - Distribución por sectores mediante gráfico de anillo (donut) interactivo y ranking de negocios.
-  - **Motor de flujo de caja en vivo:** Simulación continua de ingresos y gastos operativos con control de pausa y velocidades (`1x`, `5x`, `30x`), además de cierre contable mensual.
-- **Estructura Corporativa y Familiar:**
-  - **Negocios (12 divisiones):** Cada empresa incluye su **Director** y **Subdirector** con teléfono directo y correo `@grupoccm.es`, posibilidad de alta, pausa, venta o edición.
-  - **Cúpula Directiva y Plantilla:** Gestión de directivos y departamentos con contrataciones y despidos mediante modales integrados y notificaciones Toast.
-  - **Mi Gabinete Personal:** Equipo de confianza asignado directamente a **Gorka Corbacho Martínez**.
-  - **Familia Propietaria:** Organigrama familiar encabezado por **Lorenzo Martínez González** (Presidente actual) y **Gorka Corbacho Martínez** (Subpresidente actual y heredero).
-- **Seguridad y Escoltas (Cuadrante 24h):**
-  - Asignación por turnos de **Mañana (06:00–14:00)**, **Tarde (14:00–22:00)** y **Noche (22:00–06:00)**.
-  - Control de estados (**De servicio**, **Libranza**, **Vacaciones**, **Baja médica**) con alerta automática cuando un turno queda descubierto.
-- **Correo Corporativo con Google Gemini AI:**
-  - Bandeja de entrada y redacción de correos dirigida a directivos, subdirectores, gabinete personal o presidencia.
-  - Integración directa con la API de **Google Gemini** mediante API Key propia para generar respuestas contextuales en personaje.
+### 1. Motor de Tiempo Real (`1x`) y Evolución *Offline* (*Catch-up*)
+- **Sin multiplicadores irreales:** El reloj avanza segundo a segundo a velocidad `1x` real (con opción de pausa).
+- **Simulación mientras estás fuera:** Guarda la marca temporal exacta en `localStorage`. Si cierras la pestaña o sales de la aplicación y vuelves horas después, calcula automáticamente lo ocurrido durante tu ausencia teniendo en cuenta la **franja horaria** y si es **día laborable o fin de semana**, mostrando un resumen ejecutivo al regresar.
+- **Simulador de ausencia:** Incluye botones rápidos (`+2h` y `+12h`) para comprobar al instante el comportamiento del holding tras un periodo sin conexión.
 
-## Cómo activar la sincronización en la nube (gratis en 2 minutos)
+### 2. Mi Retribución y Fiscalidad Personal
+- Permite configurar libremente el **sueldo bruto mensual como consejero ejecutivo**, **dividendos a cuenta** y **gastos de representación/dietas**.
+- **Cálculo fiscal realista (España / Régimen Foral):**
+  - Retención progresiva de **IRPF** (Modelo 111, mínimo legal de consejeros y escala hasta el 47–48%).
+  - Tributación de **dividendos en base del ahorro** (Modelo 123, tramos del 19% al 27%).
+  - Cotizaciones a **RETA / Seguridad Social** a cargo del trabajador y de la empresa.
+- **Cierre mensual contable:** Al pulsar **Cerrar mes contable**, se descuentan de la caja consolidada del grupo tu retribución, las nóminas de los **8.293 empleados**, las retenciones de IRPF, la liquidación neta de **IVA (Modelo 303)**, el pago fraccionado del **Impuesto sobre Sociedades** y los gastos fijos estructurales.
 
-1. Entra en [Firebase Console](https://console.firebase.google.com/) con tu cuenta de Google y crea un proyecto (por ejemplo, `grupo-ccm`).
-2. En el menú izquierdo ve a **Compilación → Realtime Database** y pulsa **Crear base de datos** (elige ubicación en Europa y empieza en **Modo de prueba** o configura reglas de lectura/escritura).
-3. Copia la URL que aparece arriba en la base de datos (tiene el formato `https://tu-proyecto-default-rtdb.europe-west1.firebasedatabase.app`).
-4. Abre tu portal **Grupo CCM** (en GitHub Pages o incrustado en Google Sites), entra en **Ajustes**, pega esa URL en **URL de Firebase Realtime Database** y pulsa **Conectar y sincronizar**.
-5. Haz lo mismo en tu móvil (o pega la misma URL en Ajustes) y a partir de ese momento ambos dispositivos compartirán exactamente los mismos datos en tiempo real.
+### 3. Integración con Google Gemini API
+- Bandeja de **Correo IA** con decisiones ejecutivas que tienen impacto real en la tesorería y en los movimientos contables.
+- Dictamen fiscal automatizado sobre tu retribución mensual y generación de eventos operativos de mercado.
+- Funciona tanto **conectando tu clave de Google Gemini API** (`gemini-2.5-flash` o `gemini-2.5-pro`) como de forma autónoma mediante su motor lógico integrado.
 
-## Despliegue en GitHub Pages o Google Sites
+### 4. Cuadre Consolidado de 12 Divisiones
+- Facturación anual consolidada de **1.115.000.000 €** repartida de forma coherente entre las 12 divisiones operativas del holding (*Siderúrgica Corbacho*, *Supermercados CCM*, *CCM Infraestructuras y Obras*, *CCM Inmobiliaria & Patrimonio*, *CCM Energía y Renovables*, entre otras).
 
-- **GitHub Pages:** Sube `index.html` y `README.md` a un repositorio y activa **Settings → Pages → Deploy from a branch (`main`)**.
-- **Google Sites:** Abre tu Google Site, ve a **Insertar → Incorporar**, selecciona **Incorporar código** y pega el contenido íntegro de `index.html` (o inserta la URL de GitHub Pages en **Por URL**).
+---
+
+## Instalación y despliegue en GitHub Pages
+
+Este proyecto está construido en **HTML, CSS y JavaScript puro (Single-File)** sin dependencias externas ni paso de compilación (*build*):
+
+1. Sube `index.html` y `README.md` a la raíz de tu repositorio en GitHub.
+2. Ve a **Settings → Pages** en tu repositorio.
+3. En **Build and deployment**, selecciona la rama `main` y la carpeta `/ (root)`, y pulsa **Save**.
+4. En unos segundos tendrás el portal accesible desde tu URL de GitHub Pages (`https://tu-usuario.github.io/tu-repositorio/`).
+
+---
+
+## Configuración opcional de Gemini API
+
+1. Abre la aplicación y entra en la pestaña **Ajustes y Motor IA**.
+2. Introduce tu clave de [Google AI Studio](https://aistudio.google.com/) (`AIzaSy...`).
+3. La clave se almacena exclusivamente de forma local en el navegador (`localStorage`) y nunca se envía a terceros fuera de la API oficial de Google Gemini.

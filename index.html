@@ -1,1673 +1,1338 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grupo CCM · Corporación Corbacho Martínez</title>
-<style>
-:root {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --navy: #0f172a;
-  --navy-2: #1e293b;
-  --gold: #b48a28;
-  --gold-light: #d4af37;
-  --gold-bg: #fbf7ec;
-  --ink: #0f172a;
-  --mut: #64748b;
-  --line: #e2e8f0;
-  --grn: #15803d;
-  --grn-bg: #dcfce7;
-  --red: #b91c1c;
-  --red-bg: #fee2e2;
-  --amb: #b45309;
-  --amb-bg: #fef3c7;
-  --shadow: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
-  --shadow-lg: 0 12px 32px rgba(15,23,42,.12);
-  --radius: 10px;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.015em; color: var(--navy); }
-button, input, select, textarea { font: inherit; color: inherit; }
-button {
-  background: var(--navy);
-  color: #fff;
-  border: 1px solid transparent;
-  padding: .5rem .95rem;
-  border-radius: 7px;
-  font-weight: 600;
-  font-size: .85rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all .15s ease;
-}
-button:hover { background: var(--navy-2); transform: translateY(-1px); }
-button:active { transform: translateY(0); }
-button.gold { background: var(--gold); color: #fff; }
-button.gold:hover { background: #9a741f; }
-button.g { background: var(--surface); color: var(--ink); border-color: var(--line); }
-button.g:hover { background: var(--surface-2); border-color: #cbd5e1; }
-button.r { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
-button.r:hover { background: #fecaca; }
-button.sm { padding: .3rem .6rem; font-size: .78rem; border-radius: 5px; }
-input, select, textarea {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: .55rem .75rem;
-  border-radius: 7px;
-  width: 100%;
-  transition: border-color .15s;
-}
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(180,138,40,.14); }
-.mut { color: var(--mut); font-size: .82rem; }
-.up { color: var(--grn); }
-.dn { color: var(--red); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo CCM · Portal Ejecutivo</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --sidebar: #111827;
+      --sidebar-hover: #1f2937;
+      --accent: #b48628;
+      --accent-soft: #fbf6eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    aside {
+      width: 260px;
+      background: var(--sidebar);
+      color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 14px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4a644, #8a6419);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #111827;
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; }
+    .brand span { font-size: 10px; color: #d4a644; letter-spacing: 1px; font-weight: 600; }
+    nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #d1d5db;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
+    .nav-btn.active {
+      background: rgba(180, 134, 40, 0.16);
+      border-color: rgba(212, 166, 68, 0.45);
+      color: #fcd34d;
+      font-weight: 600;
+    }
+    .badge {
+      background: #d4a644;
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .session-box {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 14px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    .session-box strong { display: block; color: #f9fafb; font-size: 13px; margin: 3px 0 10px; }
+    .btn-dark {
+      width: 100%;
+      padding: 8px 10px;
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #f9fafb;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .btn-dark:hover { background: #374151; }
 
-/* LOGIN */
-#login {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: radial-gradient(circle at top right, #e8edf5, #f4f6f9 60%);
-}
-.lbox {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--gold);
-  border-radius: 14px;
-  box-shadow: var(--shadow-lg);
-  padding: 2.2rem;
-  width: min(400px, 100%);
-  display: grid;
-  gap: 1rem;
-}
-.lbox-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .6rem; }
-.lbox-head h1 { font-size: 1.45rem; }
+    /* Main */
+    main {
+      margin-left: 260px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .tickers { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dot.paused { background: #f59e0b; }
+    .clock-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .btn:hover { background: #f9fafb; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { opacity: 0.92; }
+    .btn.active-mode { background: #111827; color: #fff; border-color: #111827; }
 
-/* LAYOUT */
-#app { display: none; grid-template-columns: 255px 1fr; min-height: 100vh; }
-aside {
-  background: var(--navy);
-  color: #e2e8f0;
-  padding: 1.25rem .9rem;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow-y: auto;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: .3rem .4rem 1rem;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-  margin-bottom: .75rem;
-}
-.brand-txt b { display: block; color: #fff; font-size: .95rem; line-height: 1.2; }
-.brand-txt span { color: var(--gold-light); font-size: .74rem; font-weight: 600; letter-spacing: .04em; }
-.nav-list { display: grid; gap: 3px; }
-.nav-btn {
-  width: 100%;
-  justify-content: space-between;
-  background: transparent;
-  color: #cbd5e1;
-  padding: .58rem .75rem;
-  border-radius: 7px;
-  font-weight: 500;
-  border: 0;
-}
-.nav-btn:hover { background: rgba(255,255,255,.07); color: #fff; transform: none; }
-.nav-btn.on { background: rgba(212,175,55,.16); color: #fff; border-left: 3px solid var(--gold-light); font-weight: 600; }
-.badge-cnt { background: var(--gold); color: #fff; font-size: .7rem; padding: 1px 6px; border-radius: 99px; font-weight: 700; }
+    .container { padding: 24px; max-width: 1400px; width: 100%; margin: 0 auto; }
+    .page-head { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+    .page-head h2 { font-size: 24px; font-weight: 700; }
+    .page-head p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
 
-.main-wrap { display: flex; flex-direction: column; min-width: 0; }
-header.topbar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  padding: .75rem 1.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-.ticker-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  padding: .35rem .75rem;
-  border-radius: 99px;
-  font-size: .82rem;
-  font-weight: 600;
-}
-.dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--grn); box-shadow: 0 0 0 3px var(--grn-bg); }
-.dot-cloud { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
-.dot-cloud.ok { background: var(--grn); box-shadow: 0 0 0 3px var(--grn-bg); }
-.dot-cloud.syncing { background: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg); }
-.dot-cloud.err { background: var(--red); box-shadow: 0 0 0 3px var(--red-bg); }
-.sim-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-main { padding: 1.5rem 1.6rem 2.5rem; max-width: 1440px; width: 100%; margin: 0 auto; }
-.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-.page-head h2 { font-size: 1.55rem; }
+    /* Banner catchup */
+    .catchup-banner {
+      background: var(--accent-soft);
+      border: 1px solid #e7cf96;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .catchup-banner.show { display: flex; }
 
-/* CARDS & GRIDS */
-.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 1.25rem; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin-bottom: 1.25rem; }
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.15rem;
-  box-shadow: var(--shadow);
-}
-.kpi-top { display: flex; justify-content: space-between; align-items: center; color: var(--mut); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
-.kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--navy); margin: .35rem 0 .2rem; font-variant-numeric: tabular-nums; }
-.kpi-sub { font-size: .8rem; color: var(--mut); }
+    /* Grid & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .tag.green { background: var(--green-bg); color: var(--green); }
+    .tag.amber { background: #fef3c7; color: #b45309; }
+    .tag.blue { background: var(--blue-bg); color: var(--blue); }
+    .tag.red { background: var(--red-bg); color: var(--red); }
+    .kpi-val { font-size: 25px; font-weight: 800; letter-spacing: -0.4px; }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
-/* TABLES & PILLS */
-.tb { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
-.wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: .7rem .85rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
-th { background: var(--surface-2); color: var(--mut); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
-tr:last-child td { border-bottom: 0; }
-tr:hover td { background: #fafbfd; }
-.pill { display: inline-flex; align-items: center; gap: 4px; padding: .18rem .6rem; border-radius: 99px; font-size: .76rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
-.pill.ok { background: var(--grn-bg); color: var(--grn); border-color: #bbf7d0; }
-.pill.warn { background: var(--amb-bg); color: var(--amb); border-color: #fde68a; }
-.pill.bad { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
-.pill.gold { background: var(--gold-bg); color: #856414; border-color: #ead7a4; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1024px) {
+      .two-col { grid-template-columns: 1fr; }
+      aside { position: static; width: 100%; height: auto; }
+      main { margin-left: 0; }
+      body { flex-direction: column; }
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
-/* CHARTS */
-.chart-box { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: .75rem; }
-.legend { display: grid; gap: 6px; flex: 1; min-width: 190px; }
-.leg-item { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; }
-.leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 7px; }
-.bar-row { margin: .55rem 0; }
-.bar-lbl { display: flex; justify-content: space-between; font-size: .83rem; margin-bottom: 4px; }
-.bar-track { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-.bar-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); border-radius: 99px; transition: width .4s ease; }
+    /* Lists & Bars */
+    .div-row { margin-bottom: 12px; }
+    .div-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+    .div-meta span { color: var(--muted); font-size: 12px; }
+    .bar-bg { height: 7px; background: #f3f4f6; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #9a701e, #d4a644); border-radius: 999px; }
 
-/* ESCORT SHIFTS */
-.shift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 1.25rem; }
-.shift-card { border-left: 4px solid var(--navy); }
-.shift-card.alert { border-left-color: var(--red); background: #fffafa; }
+    .tx-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tx-title { font-size: 13.5px; font-weight: 600; }
+    .tx-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tx-amt { font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .tx-amt.pos { color: var(--green); }
+    .tx-amt.neg { color: var(--red); }
 
-/* MAIL */
-.mail-layout { display: grid; grid-template-columns: 330px 1fr; gap: 14px; }
-.mail-list { display: grid; gap: 6px; max-height: 540px; overflow-y: auto; }
-.mail-item {
-  padding: .8rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  cursor: pointer;
-  transition: all .15s;
-}
-.mail-item:hover, .mail-item.active { border-color: var(--gold); background: var(--gold-bg); }
-.mail-item.unread { border-left: 3px solid var(--navy); font-weight: 600; }
-
-/* MODAL & TOAST */
-.modal-bg {
-  position: fixed;
-  inset: 0;
-  background: rgba(15,23,42,.55);
-  backdrop-filter: blur(2px);
-  display: none;
-  place-items: center;
-  padding: 1rem;
-  z-index: 100;
-}
-.modal-box {
-  background: var(--surface);
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-lg);
-  width: min(520px, 100%);
-  padding: 1.4rem;
-  display: grid;
-  gap: .9rem;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-.form-grid { display: grid; gap: .75rem; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-label.fld { display: grid; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--navy-2); }
-#toast {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  background: var(--navy);
-  color: #fff;
-  padding: .7rem 1.1rem;
-  border-radius: 8px;
-  border-left: 4px solid var(--gold-light);
-  box-shadow: var(--shadow-lg);
-  font-size: .85rem;
-  font-weight: 500;
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: all .2s ease;
-  z-index: 200;
-}
-#toast.show { opacity: 1; transform: translateY(0); }
-
-footer.app-foot {
-  margin-top: auto;
-  padding: 1rem 1.6rem;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .75rem;
-  font-size: .8rem;
-  color: var(--mut);
-}
-
-@media (max-width: 860px) {
-  #app { grid-template-columns: 1fr; }
-  aside { position: static; height: auto; }
-  .nav-list { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
-  .mail-layout { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
-}
-</style>
+    /* Tables & Forms */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .ai-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    svg.chart { width: 100%; height: 170px; display: block; }
+  </style>
 </head>
 <body>
-
-<!-- PANTALLA DE BLOQUEO -->
-<div id="login">
-  <form class="lbox" id="lf">
-    <div class="lbox-head">
-      <div id="login-logo"></div>
-      <h1 id="lname">Grupo CCM</h1>
-      <div class="mut">Corporación Corbacho Martínez · Consejo y Presidencia</div>
-    </div>
-    <label class="fld">Usuario
-      <input id="u" autocomplete="username" required>
-    </label>
-    <label class="fld">Clave de acceso
-      <input id="p" type="password" autocomplete="current-password" required>
-    </label>
-    <button type="submit" style="justify-content:center;padding:.65rem">Entrar</button>
-    <div id="err" class="dn" style="font-size:.83rem;text-align:center"></div>
-  </form>
-</div>
-
-<!-- APLICACIÓN PRINCIPAL -->
-<div id="app">
   <aside>
     <div>
       <div class="brand">
-        <div id="side-logo"></div>
-        <div class="brand-txt">
-          <b id="nname">Grupo CCM</b>
+        <div class="brand-logo">CCM</div>
+        <div>
+          <h1>Grupo CCM</h1>
           <span>IBEX 35 · HOLDING</span>
         </div>
       </div>
-      <div class="nav-list" id="menu"></div>
+      <nav id="navMenu">
+        <button class="nav-btn active" data-sec="dashboard">Panel Ejecutivo</button>
+        <button class="nav-btn" data-sec="retribucion">Mi Retribución y Fiscalidad</button>
+        <button class="nav-btn" data-sec="negocios">Negocios y Dirección</button>
+        <button class="nav-btn" data-sec="cuentas">Cuentas y Flujo</button>
+        <button class="nav-btn" data-sec="correo">Correo IA (Gemini) <span class="badge" id="mailBadge">2</span></button>
+        <button class="nav-btn" data-sec="tramites">Trámites y Firmas <span class="badge" id="procBadge">2</span></button>
+        <button class="nav-btn" data-sec="escoltas">Plantilla y Escoltas</button>
+        <button class="nav-btn" data-sec="ajustes">Ajustes y Motor IA</button>
+      </nav>
     </div>
-    <div style="padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:8px">
-      <div style="font-size:.78rem;color:#94a3b8;padding:0 .4rem">
-        Sesión activa:<br><strong style="color:#fff" id="side-user">Gorka Corbacho Martínez</strong>
-      </div>
-      <button class="g" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.15);justify-content:center" onclick="logout()">Bloquear sesión</button>
+    <div class="session-box">
+      Sesión activa:
+      <strong>Gorka Corbacho Martínez</strong>
+      <div id="simClockText" style="margin-bottom:10px;color:#d1d5db;">--/--/---- --:--:--</div>
+      <button class="btn-dark" onclick="exportSnapshot()">Exportar estado JSON</button>
     </div>
   </aside>
 
-  <div class="main-wrap">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <div class="ticker-pill">
-          <span class="dot-live"></span>
-          <span>CCM.MC</span>
-          <strong id="tick">42,85 €</strong>
-          <span id="tick-chg" class="up">+1,24%</span>
-        </div>
-        <div class="ticker-pill">
-          <span>Caja viva:</span>
-          <strong id="live-cash">0 €</strong>
-        </div>
-        <div class="ticker-pill" style="cursor:pointer" onclick="go('aj')" title="Configurar sincronización entre ordenador y móvil">
-          <span class="dot-cloud" id="cloud-dot"></span>
-          <span id="cloud-txt">Solo local</span>
-        </div>
+  <main>
+    <header>
+      <div class="tickers">
+        <div class="pill"><span class="dot" id="liveDot"></span> CCM.MC <span id="stockPrice">43,14 €</span> <span id="stockVar" style="color:var(--green)">+1,93%</span></div>
+        <div class="pill">Caja consolidada: <strong id="topCash">198.837.113 €</strong></div>
+        <div class="pill" id="engineStatusPill">Tiempo real 1x · Activo</div>
       </div>
-      <div class="sim-controls">
-        <span class="mut">Flujo en vivo:</span>
-        <button class="sm g" id="btn-pause" onclick="toggleSim()">Pausar</button>
-        <button class="sm g" id="spd-1" onclick="setSpeed(1)">1x</button>
-        <button class="sm g" id="spd-5" onclick="setSpeed(5)">5x</button>
-        <button class="sm g" id="spd-30" onclick="setSpeed(30)">30x</button>
+      <div class="clock-controls">
+        <button class="btn" id="btnPause" onclick="togglePause()">Pausar</button>
+        <button class="btn active-mode" id="btn1x" onclick="resume1x()">1x Real</button>
+        <button class="btn" onclick="simulateAbsence(2)">Simular ausencia +2h</button>
+        <button class="btn" onclick="simulateAbsence(12)">+12h</button>
+        <button class="btn primary" onclick="closeAccountingMonth()">Cerrar mes contable</button>
       </div>
     </header>
 
-    <main id="main"></main>
-
-    <footer class="app-foot">
-      <div style="display:flex;align-items:center;gap:8px">
-        <span id="foot-logo"></span>
-        <span><strong id="fname">Grupo CCM</strong> · Corporación Corbacho Martínez</span>
-      </div>
-      <div>Presidencia: Lorenzo Martínez González · Subpresidencia: Gorka Corbacho Martínez</div>
-    </footer>
-  </div>
-</div>
-
-<!-- MODAL UNIVERSAL -->
-<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box" id="modal-box"></div>
-</div>
-
-<div id="toast"></div>
-
-<script>
-const K = 'ccm_holding_v4';
-const CLOUD_URL_KEY = 'ccm_firebase_url_v1';
-const CLOUD_KEY_KEY = 'ccm_firebase_secret_v1';
-
-// Limpieza única de almacenamiento previo para iniciar limpio con admin / 1234
-if (!localStorage.getItem('ccm_reset_v4_done')) {
-  localStorage.removeItem('ccm_holding_v3');
-  localStorage.removeItem('ccm_holding_v2');
-  localStorage.removeItem('holding_v1');
-  sessionStorage.clear();
-  localStorage.setItem('ccm_reset_v4_done', '1');
-}
-
-const $ = s => document.querySelector(s);
-const eur = n => Math.round(n).toLocaleString('es-ES') + ' €';
-
-/* MONOGRAMA GEOMÉTRICO CCM */
-function logoCCM(size = 44, lightBg = true) {
-  const navy = lightBg ? '#0f172a' : '#ffffff';
-  const gold = '#b48a28';
-  const bg = lightBg ? '#f8fafc' : '#1e293b';
-  return `<svg width="${size}" height="${size}" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;background:${bg};border:1px solid ${lightBg?'#e2e8f0':'rgba(255,255,255,.15)'};flex-shrink:0">
-    <path d="M40 22 A20 20 0 1 0 40 58" stroke="${navy}" stroke-width="8.5" stroke-linecap="butt"/>
-    <path d="M40 22 A20 20 0 1 0 40 58" stroke="${gold}" stroke-width="2.4" stroke-linecap="butt"/>
-    <path d="M68 22 A20 20 0 1 0 68 58 L74 52" stroke="${navy}" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <path d="M68 22 A20 20 0 1 0 68 58 L74 52" stroke="${gold}" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <path d="M74 60 V22 L90 42 L106 22 V60" stroke="${navy}" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <path d="M74 60 V22 L90 42 L106 22 V60" stroke="${gold}" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
-  </svg>`;
-}
-
-const def = () => ({
-  updatedAt: 0,
-  name: 'Grupo CCM',
-  fullName: 'Corporación Corbacho Martínez',
-  ceo: 'Gorka Corbacho Martínez',
-  user: 'admin',
-  pass: '1234',
-  geminiKey: '',
-  tick: 42.85,
-  tickBase: 42.32,
-  cashHist: [152.4, 154.1, 153.8, 156.2, 158.9, 161.5, 164.2],
-  neg: [
-    { n: 'CCM Inmobiliaria & Patrimonio', sec: 'Inmobiliario', i: 94e6, e: 145, st: 'Activo', dir: 'Rafael Quintana Vidal', dTel: '+34 610 201 101', dMail: 'r.quintana@grupoccm.es', sub: 'Elena Domínguez Soto', sTel: '+34 610 201 102', sMail: 'e.dominguez@grupoccm.es' },
-    { n: 'CCM Hostelería y Restauración', sec: 'Hostelería', i: 28e6, e: 480, st: 'Activo', dir: 'Marcos Valdivia Ruiz', dTel: '+34 610 202 101', dMail: 'm.valdivia@grupoccm.es', sub: 'Sofía Benítez Mora', sTel: '+34 610 202 102', sMail: 's.benitez@grupoccm.es' },
-    { n: 'Supermercados CCM', sec: 'Distribución', i: 185e6, e: 1890, st: 'Activo', dir: 'Fernando Salgado Pardo', dTel: '+34 610 203 101', dMail: 'f.salgado@grupoccm.es', sub: 'Beatriz Navas Ortiz', sTel: '+34 610 203 102', sMail: 'b.navas@grupoccm.es' },
-    { n: 'CCM Infraestructuras y Obras', sec: 'Construcción', i: 112e6, e: 740, st: 'Activo', dir: 'Ignacio Cifuentes León', dTel: '+34 610 204 101', dMail: 'i.cifuentes@grupoccm.es', sub: 'Raúl Peñalver Gil', sTel: '+34 610 204 102', sMail: 'r.penalver@grupoccm.es' },
-    { n: 'Siderúrgica Corbacho', sec: 'Industria', i: 240e6, e: 1120, st: 'Activo', dir: 'Gonzalo Estrada Mena', dTel: '+34 610 205 101', dMail: 'g.estrada@grupoccm.es', sub: 'Alberto Tejada Cano', sTel: '+34 610 205 102', sMail: 'a.tejada@grupoccm.es' },
-    { n: 'CCM Logística Global', sec: 'Logística', i: 64e6, e: 530, st: 'Activo', dir: 'Patricia Roldán Sierra', dTel: '+34 610 206 101', dMail: 'p.roldan@grupoccm.es', sub: 'Héctor Millán Vivas', sTel: '+34 610 206 102', sMail: 'h.millan@grupoccm.es' },
-    { n: 'CCM Energía y Renovables', sec: 'Energía', i: 88e6, e: 260, st: 'Activo', dir: 'Álvaro Montoro Cruz', dTel: '+34 610 207 101', dMail: 'a.montoro@grupoccm.es', sub: 'Clara Santamaría Rey', sTel: '+34 610 207 102', sMail: 'c.santamaria@grupoccm.es' },
-    { n: 'Hoteles Gran CCM', sec: 'Turismo', i: 79e6, e: 820, st: 'Activo', dir: 'Valeria Mendoza Soler', dTel: '+34 610 208 101', dMail: 'v.mendoza@grupoccm.es', sub: 'Diego Aranda Pérez', sTel: '+34 610 208 102', sMail: 'd.aranda@grupoccm.es' },
-    { n: 'CCM Automoción y Flotas', sec: 'Automoción', i: 56e6, e: 310, st: 'Activo', dir: 'Sergio Villalba Sanz', dTel: '+34 610 209 101', dMail: 's.villalba@grupoccm.es', sub: 'Natalia Otero Blanco', sTel: '+34 610 209 102', sMail: 'n.otero@grupoccm.es' },
-    { n: 'CCM Digital & IA Systems', sec: 'Tecnología', i: 49e6, e: 245, st: 'Activo', dir: 'Andrés Cabrera Luna', dTel: '+34 610 210 101', dMail: 'a.cabrera@grupoccm.es', sub: 'Irene Galán Rubio', sTel: '+34 610 210 102', sMail: 'i.galan@grupoccm.es' },
-    { n: 'Agroalimentaria CCM', sec: 'Agroalimentario', i: 52e6, e: 430, st: 'Activo', dir: 'Tomás Heredero Lara', dTel: '+34 610 211 101', dMail: 't.heredero@grupoccm.es', sub: 'Mónica Prieto Ramos', sTel: '+34 610 211 102', sMail: 'm.prieto@grupoccm.es' },
-    { n: 'CCM Capital SGIIC', sec: 'Finanzas', i: 68e6, e: 95, st: 'Activo', dir: 'Carmen Ibáñez Roldán', dTel: '+34 610 212 101', dMail: 'c.ibanez@grupoccm.es', sub: 'Víctor Ledesma Vera', sTel: '+34 610 212 102', sMail: 'v.ledesma@grupoccm.es' }
-  ],
-  dir: [
-    { n: 'Carmen Ibáñez Roldán', c: 'Directora Financiera del Holding (CFO)', s: 460e3, tel: '+34 600 110 001', mail: 'c.ibanez@grupoccm.es' },
-    { n: 'Javier Montero Pons', c: 'Director General de Operaciones (COO)', s: 435e3, tel: '+34 600 110 002', mail: 'j.montero@grupoccm.es' },
-    { n: 'Lucía Ferrer Bayo', c: 'Secretaria General y Directora Jurídica', s: 360e3, tel: '+34 600 110 003', mail: 'l.ferrer@grupoccm.es' },
-    { n: 'Andrés Cabrera Luna', c: 'Director de Tecnología e Innovación (CTO)', s: 350e3, tel: '+34 600 110 004', mail: 'a.cabrera@grupoccm.es' },
-    { n: 'Marta Soler Gil', c: 'Directora Corporativa de Personas', s: 280e3, tel: '+34 600 110 005', mail: 'm.soler@grupoccm.es' },
-    { n: 'Pilar Nogueras Sanz', c: 'Directora de Relaciones Institucionales', s: 265e3, tel: '+34 600 110 006', mail: 'p.nogueras@grupoccm.es' }
-  ],
-  gab: [
-    { n: 'Alejandro Belmonte Sáez', c: 'Jefe de Gabinete del Subpresidente', tel: '+34 600 900 001', mail: 'a.belmonte@grupoccm.es', area: 'Coordinación ejecutiva' },
-    { n: 'Claudia Villaverde Soto', c: 'Asesora Estratégica y Fusiones (M&A)', tel: '+34 600 900 002', mail: 'c.villaverde@grupoccm.es', area: 'Inversiones y expansión' },
-    { n: 'Rodrigo Castellanos Moya', c: 'Secretario Personal y Agenda Privada', tel: '+34 600 900 003', mail: 'r.castellanos@grupoccm.es', area: 'Agenda y viajes' },
-    { n: 'Jimena Alarcón Peña', c: 'Analista de Inteligencia Corporativa', tel: '+34 600 900 004', mail: 'j.alarcon@grupoccm.es', area: 'Informes reservados' }
-  ],
-  plan: {
-    'Servicios Centrales y Finanzas': 165,
-    'Expansión Comercial': 310,
-    'Asesoría Jurídica y Compliance': 48,
-    'Ingeniería y Sistemas IA': 130,
-    'Operaciones y Mantenimiento': 490,
-    'Relaciones Institucionales': 75
-  },
-  cta: [
-    { b: 'Banco Santander · Tesorería Central', x: 'ES76 0049 1500 0512 3456 7890', s: 92.4e6 },
-    { b: 'BBVA · Cuenta Operativa Holding', x: 'ES21 0182 2370 4102 9981 1122', s: 54.8e6 },
-    { b: 'CaixaBank · Reserva Inversiones', x: 'ES91 2100 0813 6102 4431 8877', s: 31.2e6 },
-    { b: 'Banca March · Patrimonio Familiar', x: 'ES48 0061 0341 1900 7721 5500', s: 18.6e6 }
-  ],
-  mov: [
-    { t: 'Liquidación semanal Supermercados CCM', v: 3.15e6, f: 'Hoy · 14:10' },
-    { t: 'Certificación obra autovía · CCM Infraestructuras', v: 4.80e6, f: 'Hoy · 11:35' },
-    { t: 'Nómina cúpula directiva y gabinete', v: -0.42e6, f: 'Ayer · 18:00' },
-    { t: 'Dividendo cartera CCM Capital SGIIC', v: 2.65e6, f: 'Ayer · 12:20' }
-  ],
-  tram: [
-    { t: 'Autorización parque fotovoltaico 120 MW · Extremadura', resp: 'Álvaro Montoro Cruz', e: 'En curso' },
-    { t: 'Comunicación de hechos relevantes a la CNMV (T4)', resp: 'Lucía Ferrer Bayo', e: 'En curso' },
-    { t: 'Licencia urbanística Torre Corporativa CCM · Madrid', resp: 'Rafael Quintana Vidal', e: 'Pendiente' },
-    { t: 'Auditoría consolidada PwC del ejercicio fiscal', resp: 'Carmen Ibáñez Roldán', e: 'Completado' },
-    { t: 'Renovación protocolo de seguridad presidencial', resp: 'Sergio Marín', e: 'Completado' }
-  ],
-  fam: [
-    { n: 'Lorenzo Martínez González', rel: 'Padre · Fundador del Grupo', cargo: 'Presidente Actual', tel: '+34 600 000 001', mail: 'presidencia@grupoccm.es', nota: 'Máxima autoridad ejecutiva y presidente del Consejo de Administración.' },
-    { n: 'Gorka Corbacho Martínez', rel: 'Hijo · Heredero', cargo: 'Subpresidente Actual', tel: '+34 600 000 002', mail: 'g.corbacho@grupoccm.es', nota: 'Sucesor designado, supervisión directa de divisiones y gabinete estratégico.' },
-    { n: 'Elena Martínez Solís', rel: 'Familia directa', cargo: 'Consejera Patrimonial', tel: '+34 600 000 003', mail: 'e.martinez@grupoccm.es', nota: 'Vocal del Consejo de Familia y Fundación CCM.' },
-    { n: 'Javier Corbacho Ruiz', rel: 'Familia directa', cargo: 'Consejero Consultivo', tel: '+34 600 000 004', mail: 'j.corbacho@grupoccm.es', nota: 'Asesor senior en inversiones inmobiliarias y representación.' }
-  ],
-  esc: [
-    { n: 'Sergio Marín', puesto: 'Jefe de Escolta y Seguridad', turno: 'Mañana', estado: 'De servicio', veh: 'Audi A8 L Security', tel: '+34 699 100 001', dias: 'L-V (06:00 - 14:00)' },
-    { n: 'Iván Cortés', puesto: 'Escolta Personal Principal', turno: 'Tarde', estado: 'De servicio', veh: 'Mercedes-Benz Clase S', tel: '+34 699 100 002', dias: 'L-S (14:00 - 22:00)' },
-    { n: 'Hugo Beltrán', puesto: 'Escolta Nocturno y Relevo', turno: 'Noche', estado: 'De servicio', veh: 'BMW Serie 7 Protection', tel: '+34 699 100 003', dias: 'L-D (22:00 - 06:00)' },
-    { n: 'Nuria Palacios', puesto: 'Escolta de Apoyo y Avanzadilla', turno: 'Mañana', estado: 'Libranza', veh: 'Range Rover Autobiography', tel: '+34 699 100 004', dias: 'Rotativo · Libra hoy' },
-    { n: 'Óscar Rey', puesto: 'Escolta de Reserva y Familia', turno: 'Tarde', estado: 'Vacaciones', veh: 'Audi Q8 Blindado', tel: '+34 699 100 005', dias: 'Reincorporación día 18' }
-  ],
-  mails: [
-    {
-      id: 1,
-      from: 'Lorenzo Martínez González',
-      role: 'Presidente Actual',
-      email: 'presidencia@grupoccm.es',
-      subj: 'Revisión estratégica del cierre trimestral y expansión',
-      date: 'Hoy · 09:45',
-      unread: true,
-      body: 'Gorka,\n\nHe revisado con Carmen Ibáñez los números preliminares de Siderúrgica Corbacho y Supermercados CCM. Vamos por encima de presupuesto. Quiero que esta semana lideres la reunión con tu gabinete para definir qué adquisiciones vamos a priorizar el próximo trimestre.\n\nUn abrazo,\nLorenzo Martínez González\nPresidente · Grupo CCM'
-    },
-    {
-      id: 2,
-      from: 'Carmen Ibáñez Roldán',
-      role: 'Directora Financiera (CFO)',
-      email: 'c.ibanez@grupoccm.es',
-      subj: 'Posición de liquidez y propuesta de inversión en Energía',
-      date: 'Ayer · 17:20',
-      unread: true,
-      body: 'Estimado Subpresidente,\n\nLa caja consolidada supera ya los 197 millones de euros tras los cobros de infraestructuras. Álvaro Montoro nos ha presentado una operación fotovoltaica muy rentable. Quedo a tu disposición para presentarte el dossier financiero cuando me indiques.\n\nAtentamente,\nCarmen Ibáñez Roldán\nCFO · Grupo CCM'
-    },
-    {
-      id: 3,
-      from: 'Sergio Marín',
-      role: 'Jefe de Escolta y Seguridad',
-      email: 's.marin@grupoccm.es',
-      subj: 'Cuadrante semanal de protección y cobertura de turnos',
-      date: 'Hace 2 días',
-      unread: false,
-      body: 'Subpresidente,\n\nLe confirmo que su cobertura personal 24h está garantizada con un escolta asignado en cada franja (Mañana, Tarde y Noche) mientras Nuria Palacios disfruta de su libranza y Óscar Rey está de vacaciones.\n\nUn saludo,\nSergio Marín\nJefe de Seguridad · Grupo CCM'
-    }
-  ]
-});
-
-let S = JSON.parse(localStorage.getItem(K) || 'null') || def();
-let V = 'panel';
-let simRunning = true;
-let simSpeed = 1;
-let selectedMailId = S.mails[0]?.id || null;
-let pushTimer = null;
-
-/* MOTOR DE SINCRONIZACIÓN EN LA NUBE (FIREBASE REALTIME DATABASE) */
-function getCloudConfig() {
-  const url = (localStorage.getItem(CLOUD_URL_KEY) || '').trim().replace(/\/+$/, '');
-  const secret = (localStorage.getItem(CLOUD_KEY_KEY) || '').trim();
-  return { url, secret };
-}
-
-function cloudEndpoint() {
-  const { url, secret } = getCloudConfig();
-  if (!url) return '';
-  return `${url}/grupo_ccm_state.json${secret ? '?auth=' + encodeURIComponent(secret) : ''}`;
-}
-
-function setCloudBadge(status, label) {
-  const dot = $('#cloud-dot');
-  const txt = $('#cloud-txt');
-  if (!dot || !txt) return;
-  dot.className = 'dot-cloud ' + status;
-  txt.textContent = label;
-}
-
-async function pullFromCloud(silent = false) {
-  const ep = cloudEndpoint();
-  if (!ep) {
-    setCloudBadge('', 'Solo local');
-    return false;
-  }
-  setCloudBadge('syncing', 'Sincronizando...');
-  try {
-    const res = await fetch(ep, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const remote = await res.json();
-    if (remote && typeof remote === 'object' && remote.user) {
-      if ((remote.updatedAt || 0) > (S.updatedAt || 0)) {
-        S = { ...def(), ...remote };
-        localStorage.setItem(K, JSON.stringify(S));
-        syncNames();
-        if (sessionStorage.getItem('ccm_ok')) go();
-        if (!silent) toast('Datos actualizados desde la nube');
-      }
-    } else if ((S.updatedAt || 0) > 0 || S.user !== 'admin') {
-      await pushToCloud(true);
-    }
-    setCloudBadge('ok', 'Nube activa');
-    return true;
-  } catch (e) {
-    setCloudBadge('err', 'Error nube');
-    if (!silent) toast('No se pudo conectar con la nube. Revisa la URL en Ajustes.');
-    return false;
-  }
-}
-
-async function pushToCloud(silent = true) {
-  const ep = cloudEndpoint();
-  if (!ep) return;
-  setCloudBadge('syncing', 'Guardando...');
-  try {
-    const res = await fetch(ep, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(S)
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    setCloudBadge('ok', 'Nube activa');
-    if (!silent) toast('Sincronizado en la nube correctamente');
-  } catch (e) {
-    setCloudBadge('err', 'Error nube');
-    if (!silent) toast('Error al subir datos a la nube');
-  }
-}
-
-function scheduleCloudPush() {
-  if (!cloudEndpoint()) return;
-  clearTimeout(pushTimer);
-  pushTimer = setTimeout(() => pushToCloud(true), 900);
-}
-
-const save = (syncCloud = true) => {
-  S.updatedAt = Date.now();
-  localStorage.setItem(K, JSON.stringify(S));
-  if (syncCloud) scheduleCloudPush();
-};
-
-const toast = msg => {
-  const el = $('#toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 2800);
-};
-
-const NAV = [
-  ['panel', 'Panel Ejecutivo'],
-  ['neg', 'Negocios y Dirección'],
-  ['dir', 'Cúpula Directiva'],
-  ['gab', 'Mi Gabinete Personal'],
-  ['plan', 'Plantilla'],
-  ['fin', 'Cuentas y Flujo'],
-  ['fam', 'Familia Propietaria'],
-  ['esc', 'Escoltas y Turnos'],
-  ['mail', 'Correo IA (Gemini)'],
-  ['tram', 'Trámites'],
-  ['aj', 'Ajustes y Nube']
-];
-
-const tot = () => ({
-  ing: S.neg.reduce((a, b) => a + b.i, 0),
-  emp: S.neg.reduce((a, b) => a + b.e, 0) + Object.values(S.plan).reduce((a, b) => a + b, 0) + S.dir.length + S.gab.length,
-  caja: S.cta.reduce((a, b) => a + b.s, 0)
-});
-
-function syncNames() {
-  document.title = `${S.name} · ${S.fullName}`;
-  $('#lname').textContent = S.name;
-  $('#nname').textContent = S.name;
-  $('#fname').textContent = S.name;
-  $('#side-user').textContent = S.ceo;
-  $('#login-logo').innerHTML = logoCCM(66, true);
-  $('#side-logo').innerHTML = logoCCM(44, false);
-  $('#foot-logo').innerHTML = logoCCM(30, true);
-  $('#live-cash').textContent = eur(tot().caja);
-}
-
-/* GRÁFICOS SVG */
-function renderDonut() {
-  const map = {};
-  S.neg.forEach(n => map[n.sec] = (map[n.sec] || 0) + n.i);
-  const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
-  const total = entries.reduce((a, b) => a + b[1], 0) || 1;
-  const cols = ['#0f172a', '#b48a28', '#334155', '#15803d', '#64748b', '#d97706', '#1e40af', '#475569'];
-  let cum = 0;
-  const r = 56, cx = 75, cy = 75, circ = 2 * Math.PI * r;
-  const segs = entries.map(([sec, val], idx) => {
-    const pct = val / total;
-    const dash = pct * circ;
-    const offset = -cum * circ;
-    cum += pct;
-    return `<circle r="${r}" cx="${cx}" cy="${cy}" fill="transparent" stroke="${cols[idx % cols.length]}" stroke-width="20" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 ${cx} ${cy})"/>`;
-  }).join('');
-
-  return `<div class="chart-box">
-    <svg width="150" height="150" viewBox="0 0 150 150">
-      <circle r="${r}" cx="${cx}" cy="${cy}" fill="transparent" stroke="#e2e8f0" stroke-width="20"/>
-      ${segs}
-      <text x="75" y="72" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">SECTORES</text>
-      <text x="75" y="88" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="800">${entries.length}</text>
-    </svg>
-    <div class="legend">
-      ${entries.slice(0, 6).map(([sec, val], idx) => `
-        <div class="leg-item">
-          <span><i class="leg-dot" style="background:${cols[idx % cols.length]}"></i>${sec}</span>
-          <strong>${(val / total * 100).toFixed(1)}%</strong>
-        </div>`).join('')}
-    </div>
-  </div>`;
-}
-
-function renderCashLine() {
-  const vals = S.cashHist.slice(-14);
-  const min = Math.min(...vals) * 0.98;
-  const max = Math.max(...vals) * 1.02 || 1;
-  const w = 360, h = 135, pad = 16;
-  const pts = vals.map((v, i) => {
-    const x = pad + (i / Math.max(1, vals.length - 1)) * (w - pad * 2);
-    const y = h - pad - ((v - min) / (max - min || 1)) * (h - pad * 2);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(' ');
-  const area = `${pad},${h - pad} ${pts} ${w - pad},${h - pad}`;
-  return `<svg width="100%" height="145" viewBox="0 0 ${w} ${h}" style="margin-top:.5rem">
-    <defs>
-      <linearGradient id="gCash" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#b48a28" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#b48a28" stop-opacity="0.0"/>
-      </linearGradient>
-    </defs>
-    <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#e2e8f0"/>
-    <polygon points="${area}" fill="url(#gCash)"/>
-    <polyline points="${pts}" fill="none" stroke="#b48a28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>`;
-}
-
-/* VISTAS */
-const VW = {
-  panel() {
-    const t = tot();
-    const mx = Math.max(...S.neg.map(n => n.i), 1);
-    const uncovered = ['Mañana', 'Tarde', 'Noche'].filter(sh => !S.esc.some(e => e.turno === sh && e.estado === 'De servicio'));
-    return `
-      <div class="grid-4">
-        <div class="card">
-          <div class="kpi-top"><span>Facturación Anual</span><span class="pill ok">Activa</span></div>
-          <div class="kpi-val">${eur(t.ing)}</div>
-          <div class="kpi-sub">${S.neg.filter(n=>n.st==='Activo').length} divisiones operativas</div>
+    <div class="container">
+      <div class="catchup-banner" id="catchupBanner">
+        <div>
+          <strong id="catchupTitle">Resumen de actividad durante tu ausencia</strong>
+          <div id="catchupDesc" style="font-size:13px;color:#4b5563;margin-top:3px;"></div>
         </div>
-        <div class="card">
-          <div class="kpi-top"><span>Tesorería Consolidada</span><span class="pill gold">En vivo</span></div>
-          <div class="kpi-val" id="kpi-cash-val">${eur(t.caja)}</div>
-          <div class="kpi-sub">${S.cta.length} cuentas bancarias</div>
-        </div>
-        <div class="card">
-          <div class="kpi-top"><span>Plantilla Total Grupo</span></div>
-          <div class="kpi-val">${t.emp.toLocaleString('es-ES')}</div>
-          <div class="kpi-sub">Incluye cúpula y gabinete</div>
-        </div>
-        <div class="card">
-          <div class="kpi-top"><span>Cobertura Escoltas</span><span class="pill ${uncovered.length?'bad':'ok'}">${uncovered.length?'Alerta':'24h OK'}</span></div>
-          <div class="kpi-val">${3 - uncovered.length} / 3</div>
-          <div class="kpi-sub">${uncovered.length ? 'Falta turno: ' + uncovered.join(', ') : 'Mañana, Tarde y Noche cubiertos'}</div>
-        </div>
+        <button class="btn" onclick="document.getElementById('catchupBanner').classList.remove('show')">Entendido</button>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <h3>Distribución de Ingresos por Sector</h3>
-            <span class="mut">Peso consolidado</span>
-          </div>
-          ${renderDonut()}
-        </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <h3>Evolución de Caja en Tiempo Real (M€)</h3>
-            <button class="sm gold" onclick="closeMonth()">Cerrar mes contable</button>
-          </div>
-          ${renderCashLine()}
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="margin-bottom:.75rem">Ranking de Negocios CCM</h3>
-          ${[...S.neg].sort((a, b) => b.i - a.i).slice(0, 7).map(n => `
-            <div class="bar-row">
-              <div class="bar-lbl">
-                <span><strong>${n.n}</strong> <span class="mut">· ${n.sec}</span></span>
-                <span>${eur(n.i)}</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width:${(n.i / mx * 100).toFixed(1)}%"></div></div>
-            </div>`).join('')}
-        </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
-            <h3>Últimos Movimientos de Tesorería</h3>
-            <button class="sm g" onclick="go('fin')">Ver cuentas</button>
-          </div>
-          <div style="display:grid;gap:8px" id="panel-movs">
-            ${S.mov.slice(0, 6).map(m => `
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:.55rem .7rem;background:var(--surface-2);border-radius:7px;border:1px solid var(--line)">
-                <div>
-                  <div style="font-weight:600;font-size:.84rem">${m.t}</div>
-                  <div class="mut" style="font-size:.75rem">${m.f || 'Reciente'}</div>
-                </div>
-                <strong class="${m.v >= 0 ? 'up' : 'dn'}">${m.v >= 0 ? '+' : ''}${eur(m.v)}</strong>
-              </div>`).join('')}
-          </div>
-        </div>
-      </div>`;
-  },
-
-  neg() {
-    return `
-      <div class="tb">
-        <button onclick="openNegModal()">+ Nuevo negocio</button>
-        <span class="mut">Cada división cuenta con su Director y Subdirector con contacto directo.</span>
-      </div>
-      <div class="wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Empresa y Sector</th>
-              <th>Director/a de División</th>
-              <th>Subdirector/a</th>
-              <th>Ingresos / Año</th>
-              <th>Plantilla</th>
-              <th>Estado</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${S.neg.map((n, i) => `
-              <tr>
-                <td>
-                  <strong>${n.n}</strong><br>
-                  <span class="pill gold" style="margin-top:3px">${n.sec}</span>
-                </td>
-                <td>
-                  <strong>${n.dir}</strong><br>
-                  <span class="mut">${n.dTel} · ${n.dMail}</span>
-                </td>
-                <td>
-                  <strong>${n.sub}</strong><br>
-                  <span class="mut">${n.sTel} · ${n.sMail}</span>
-                </td>
-                <td><strong>${eur(n.i)}</strong></td>
-                <td>${n.e.toLocaleString('es-ES')} emp.</td>
-                <td><span class="pill ${n.st === 'Activo' ? 'ok' : 'warn'}">${n.st}</span></td>
-                <td style="white-space:nowrap">
-                  <button class="sm g" onclick="openNegModal(${i})">Editar</button>
-                  <button class="sm g" onclick="togNeg(${i})">${n.st === 'Activo' ? 'Pausar' : 'Activar'}</button>
-                  <button class="sm r" onclick="sellNeg(${i})">Vender</button>
-                </td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  },
-
-  dir() {
-    return `
-      <div class="tb">
-        <button onclick="openDirModal()">+ Fichar directivo</button>
-        <span class="mut">Comité de Dirección del Holding CCM.</span>
-      </div>
-      <div class="wrap">
-        <table>
-          <thead>
-            <tr><th>Directivo/a</th><th>Cargo Ejecutivo</th><th>Teléfono</th><th>Correo Corporativo</th><th>Retribución Anual</th><th>Acciones</th></tr>
-          </thead>
-          <tbody>
-            ${S.dir.map((d, i) => `
-              <tr>
-                <td><strong>${d.n}</strong></td>
-                <td>${d.c}</td>
-                <td>${d.tel}</td>
-                <td><a href="mailto:${d.mail}" style="color:var(--navy);font-weight:500">${d.mail}</a></td>
-                <td><strong>${eur(d.s)}</strong></td>
-                <td><button class="sm r" onclick="delDir(${i})">Cesar</button></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  },
-
-  gab() {
-    return `
-      <div class="card" style="margin-bottom:1rem;border-left:4px solid var(--gold)">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <!-- PANEL EJECUTIVO -->
+      <section class="section active" id="sec-dashboard">
+        <div class="page-head">
           <div>
-            <h3>Gabinete Personal de ${S.ceo}</h3>
-            <p class="mut" style="margin-top:4px">Equipo de confianza directa para operaciones estratégicas, agenda privada e inteligencia corporativa de la Subpresidencia.</p>
+            <h2>Panel Ejecutivo</h2>
+            <p>Corporación Corbacho Martínez · Operativa realista 1x con evolución offline e IA</p>
           </div>
-          <button onclick="openGabModal()">+ Añadir miembro al gabinete</button>
+          <div class="tag blue" id="scheduleContext">Horario laboral activo</div>
         </div>
-      </div>
-      <div class="wrap">
-        <table>
-          <thead>
-            <tr><th>Nombre</th><th>Puesto en Gabinete</th><th>Área de Responsabilidad</th><th>Teléfono Directo</th><th>Correo</th><th>Acciones</th></tr>
-          </thead>
-          <tbody>
-            ${S.gab.map((g, i) => `
-              <tr>
-                <td><strong>${g.n}</strong></td>
-                <td>${g.c}</td>
-                <td><span class="pill gold">${g.area}</span></td>
-                <td>${g.tel}</td>
-                <td>${g.mail}</td>
-                <td><button class="sm r" onclick="S.gab.splice(${i},1);save();go();toast('Miembro retirado del gabinete')">Quitar</button></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  },
 
-  plan() {
-    return `
-      <div class="tb">
-        <button onclick="openDepModal()">+ Nuevo departamento</button>
-        <span class="mut">Servicios centrales del Grupo CCM (al margen de las plantillas propias de cada filial).</span>
-      </div>
-      <div class="wrap">
-        <table>
-          <thead>
-            <tr><th>Departamento</th><th>Empleados Activos</th><th>Contratar</th><th>Reducir</th></tr>
-          </thead>
-          <tbody>
-            ${Object.entries(S.plan).map(([k, v]) => `
-              <tr>
-                <td><strong>${k}</strong></td>
-                <td><strong>${v.toLocaleString('es-ES')}</strong> personas</td>
-                <td>
-                  <button class="sm g" onclick="hire('${k}',1)">+1</button>
-                  <button class="sm g" onclick="hire('${k}',10)">+10</button>
-                </td>
-                <td>
-                  <button class="sm g" onclick="hire('${k}',-1)">−1</button>
-                  <button class="sm g" onclick="hire('${k}',-10)">−10</button>
-                </td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  },
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-top"><span class="kpi-label">Facturación Anual</span><span class="tag green">ACTIVA</span></div>
+            <div class="kpi-val" id="kpiRev">1.115.000.000 €</div>
+            <div class="kpi-sub">12 divisiones operativas consolidadas</div>
+          </div>
+          <div class="card">
+            <div class="kpi-top"><span class="kpi-label">Tesorería Consolidada</span><span class="tag amber">REAL 1X</span></div>
+            <div class="kpi-val" id="kpiCash">198.837.113 €</div>
+            <div class="kpi-sub">4 cuentas bancarias · Devengos del mes en curso</div>
+          </div>
+          <div class="card">
+            <div class="kpi-top"><span class="kpi-label">Plantilla Total Grupo</span><span class="tag blue">NÓMINA</span></div>
+            <div class="kpi-val" id="kpiStaff">8.293</div>
+            <div class="kpi-sub">Incluye cúpula, divisiones y gabinete</div>
+          </div>
+          <div class="card">
+            <div class="kpi-top"><span class="kpi-label">Pasivo Fiscal & Nóminas Mes</span><span class="tag red">CIERRE MES</span></div>
+            <div class="kpi-val" id="kpiPendingClose">0 €</div>
+            <div class="kpi-sub">IRPF, SS, IVA, IS, estructura y tu retribución</div>
+          </div>
+        </div>
 
-  fin() {
-    return `
-      <div class="tb">
-        <button onclick="openCtaModal()">+ Abrir cuenta bancaria</button>
-        <button class="g" onclick="openTransfModal()">Transferencia entre cuentas</button>
-        <button class="gold" onclick="closeMonth()">Ejecutar cierre mensual</button>
-      </div>
-      <div class="wrap" style="margin-bottom:1.25rem">
-        <table>
-          <thead><tr><th>Entidad Bancaria</th><th>IBAN</th><th>Saldo Actual</th></tr></thead>
-          <tbody>
-            ${S.cta.map(c => `
-              <tr>
-                <td><strong>${c.b}</strong></td>
-                <td style="font-family:monospace">${c.x}</td>
-                <td><strong class="${c.s < 0 ? 'dn' : 'up'}">${eur(c.s)}</strong></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
-      <h3 style="margin-bottom:.65rem">Historial de Operaciones</h3>
-      <div class="wrap">
-        <table>
-          <thead><tr><th>Concepto</th><th>Fecha / Hora</th><th>Importe</th></tr></thead>
-          <tbody>
-            ${S.mov.slice(0, 20).map(m => `
-              <tr>
-                <td>${m.t}</td>
-                <td class="mut">${m.f || 'Reciente'}</td>
-                <td><strong class="${m.v < 0 ? 'dn' : 'up'}">${m.v >= 0 ? '+' : ''}${eur(m.v)}</strong></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  },
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">
+              <span>Distribución de Ingresos por Sector (12 Divisiones)</span>
+              <span style="font-size:12px;color:var(--muted)">100% cuadre consolidado</span>
+            </div>
+            <div id="sectorSummary"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>Evolución de Caja Consolidada (M€)</span>
+              <button class="btn" onclick="triggerAiMarketEvent()">Generar evento IA ahora</button>
+            </div>
+            <svg class="chart" id="cashChart" viewBox="0 0 500 170"></svg>
+            <div style="font-size:12px;color:var(--muted);margin-top:8px;" id="chartFootnote">Histórico de movimientos reales registrados por el motor 1x.</div>
+          </div>
+        </div>
 
-  fam() {
-    return `
-      <div class="card" style="margin-bottom:1rem;border-left:4px solid var(--navy)">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">
+              <span>Ranking de Negocios CCM</span>
+              <span style="font-size:12px;color:var(--muted)">Facturación anual</span>
+            </div>
+            <div id="rankingList"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>Últimos Movimientos de Tesorería</span>
+              <button class="btn" onclick="switchSection('cuentas')">Ver cuentas</button>
+            </div>
+            <div id="recentTxList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MI RETRIBUCIÓN Y FISCALIDAD -->
+      <section class="section" id="sec-retribucion">
+        <div class="page-head">
           <div>
-            <h3>Familia Propietaria · Corporación Corbacho Martínez</h3>
-            <p class="mut" style="margin-top:4px">Estructura institucional de la familia propietaria sin división por participaciones.</p>
+            <h2>Mi Retribución y Fiscalidad Personal</h2>
+            <p>Configura tu asignación mensual como Presidente Ejecutivo y calcula su impacto real en la caja del holding</p>
           </div>
-          <button onclick="openFamModal()">+ Añadir familiar</button>
         </div>
-      </div>
-      <div class="grid-2">
-        ${S.fam.map((f, i) => `
-          <div class="card" style="display:grid;gap:.45rem">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="pill gold">${f.cargo}</span>
-              ${i > 1 ? `<button class="sm r" onclick="S.fam.splice(${i},1);save();go()">Eliminar</button>` : '<span class="pill ok">Presidencia</span>'}
-            </div>
-            <h3 style="font-size:1.15rem">${f.n}</h3>
-            <div class="mut"><strong>Vínculo:</strong> ${f.rel}</div>
-            <div style="font-size:.84rem">${f.nota}</div>
-            <div class="mut" style="padding-top:.4rem;border-top:1px solid var(--line)">
-              Tel: <strong>${f.tel}</strong> · Email: <strong>${f.mail}</strong>
-            </div>
-          </div>`).join('')}
-      </div>`;
-  },
 
-  esc() {
-    const turnos = [
-      { id: 'Mañana', hora: '06:00 – 14:00' },
-      { id: 'Tarde', hora: '14:00 – 22:00' },
-      { id: 'Noche', hora: '22:00 – 06:00' }
-    ];
-    return `
-      <div class="tb">
-        <button onclick="openEscModal()">+ Incorporar escolta</button>
-        <span class="mut">Cobertura permanente de 1 escolta asignado por turno para ${S.ceo}.</span>
-      </div>
-      <div class="shift-grid">
-        ${turnos.map(t => {
-          const activo = S.esc.find(e => e.turno === t.id && e.estado === 'De servicio');
-          return `<div class="card shift-card ${activo ? '' : 'alert'}">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong>Turno de ${t.id}</strong>
-              <span class="pill ${activo ? 'ok' : 'bad'}">${activo ? 'Cubierto' : 'Sin cobertura'}</span>
-            </div>
-            <div class="mut" style="margin:.2rem 0 .6rem">Horario: ${t.hora}</div>
-            ${activo
-              ? `<div><strong>${activo.n}</strong> · <span class="mut">${activo.veh}</span></div>`
-              : `<div class="dn" style="font-size:.83rem;font-weight:600">Aviso: El escolta habitual está de libranza o vacaciones. Reasigna un relevo abajo.</div>`}
-          </div>`;
-        }).join('')}
-      </div>
-      <div class="wrap">
-        <table>
-          <thead>
-            <tr><th>Escolta</th><th>Puesto</th><th>Turno Asignado</th><th>Estado Operativo</th><th>Vehículo / Detalle</th><th>Teléfono</th><th>Gestión</th></tr>
-          </thead>
-          <tbody>
-            ${S.esc.map((e, i) => `
-              <tr>
-                <td><strong>${e.n}</strong></td>
-                <td>${e.puesto}</td>
-                <td>
-                  <select style="width:auto;padding:.3rem .5rem" onchange="S.esc[${i}].turno=this.value;save();go();toast('Turno actualizado')">
-                    ${['Mañana', 'Tarde', 'Noche'].map(t => `<option ${e.turno === t ? 'selected' : ''}>${t}</option>`).join('')}
-                  </select>
-                </td>
-                <td>
-                  <select style="width:auto;padding:.3rem .5rem" onchange="S.esc[${i}].estado=this.value;save();go();toast('Estado actualizado')">
-                    ${['De servicio', 'Libranza', 'Vacaciones', 'Baja médica'].map(st => `<option ${e.estado === st ? 'selected' : ''}>${st}</option>`).join('')}
-                  </select>
-                </td>
-                <td>${e.veh}<br><span class="mut">${e.dias}</span></td>
-                <td>${e.tel}</td>
-                <td><button class="sm r" onclick="S.esc.splice(${i},1);save();go()">Baja</button></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  },
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-top"><span class="kpi-label">Coste Total Mensual Caja CCM</span><span class="tag red">SALIDA HOLDING</span></div>
+            <div class="kpi-val" id="retCompanyCost">0 €</div>
+            <div class="kpi-sub">Bruto + Dividendos + Dietas + SS Empresa</div>
+          </div>
+          <div class="card">
+            <div class="kpi-top"><span class="kpi-label">Retención IRPF + SS a Liquidar</span><span class="tag amber">HACIENDA / TGSS</span></div>
+            <div class="kpi-val" id="retTaxWithheld">0 €</div>
+            <div class="kpi-sub" id="retEffectiveRate">Tipo medio efectivo: 0%</div>
+          </div>
+          <div class="card">
+            <div class="kpi-top"><span class="kpi-label">Ingreso Neto en Tu Cuenta</span><span class="tag green">LÍQUIDO MES</span></div>
+            <div class="kpi-val" id="retNetMonthly">0 €</div>
+            <div class="kpi-sub">Transferencia neta tras impuestos</div>
+          </div>
+          <div class="card">
+            <div class="kpi-top"><span class="kpi-label">Patrimonio Personal Acumulado</span><span class="tag blue">CUENTA PERSONAL</span></div>
+            <div class="kpi-val" id="retPersonalWealth">420.000 €</div>
+            <div class="kpi-sub">Liquidez personal disponible fuera del grupo</div>
+          </div>
+        </div>
 
-  mail() {
-    const cur = S.mails.find(m => m.id === selectedMailId) || S.mails[0];
-    if (cur && cur.unread) { cur.unread = false; save(); }
-    return `
-      <div class="tb" style="justify-content:space-between">
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button onclick="openComposeModal()">+ Redactar correo</button>
-          <button class="g" onclick="openApiModal()">Configurar clave Gemini AI (${S.geminiKey ? 'Conectada' : 'Sin clave'})</button>
-        </div>
-        <span class="mut">Los directivos responden automáticamente mediante Google Gemini AI según lo que les escribas.</span>
-      </div>
-      <div class="mail-layout">
-        <div class="mail-list">
-          ${S.mails.map(m => `
-            <div class="mail-item ${cur && cur.id === m.id ? 'active' : ''} ${m.unread ? 'unread' : ''}" onclick="selectedMailId=${m.id};go('mail')">
-              <div style="display:flex;justify-content:space-between;font-size:.76rem" class="mut">
-                <span>${m.role}</span><span>${m.date}</span>
-              </div>
-              <div style="margin:2px 0;color:var(--navy)">${m.from}</div>
-              <div style="font-size:.82rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.subj}</div>
-            </div>`).join('')}
-        </div>
-        <div class="card">
-          ${cur ? `
-            <div style="border-bottom:1px solid var(--line);padding-bottom:.85rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Configuración Mensual de Retribución (Gorka Corbacho)</div>
+            <div class="form-grid">
               <div>
-                <h3 style="font-size:1.2rem">${cur.subj}</h3>
-                <div class="mut" style="margin-top:4px">De: <strong>${cur.from}</strong> (${cur.role}) · &lt;${cur.email}&gt;</div>
+                <label>Sueldo Bruto Consejero / Mes (€)</label>
+                <input type="number" id="inpSalary" min="0" step="1000" value="35000" oninput="updateCompensationPreview()" />
               </div>
-              <button class="sm gold" onclick="openComposeModal('${cur.email}','Re: ${cur.subj.replace(/'/g,"")}')">Responder con IA</button>
+              <div>
+                <label>Dividendos a Cuenta / Mes (€)</label>
+                <input type="number" id="inpDividends" min="0" step="5000" value="50000" oninput="updateCompensationPreview()" />
+              </div>
+              <div>
+                <label>Gastos Representación y Dietas / Mes (€)</label>
+                <input type="number" id="inpExpenses" min="0" step="500" value="4500" oninput="updateCompensationPreview()" />
+              </div>
+              <div>
+                <label>Régimen Retención Consejero</label>
+                <select id="inpTaxMode" onchange="updateCompensationPreview()">
+                  <option value="consejero">Consejero Ejecutivo (mín. 35% + escala hasta 47%)</option>
+                  <option value="foral">Hacienda Foral Bizkaia (escala progresiva + ahorro)</option>
+                </select>
+              </div>
             </div>
-            <div style="white-space:pre-line;line-height:1.65;font-size:.92rem">${cur.body}</div>
-          ` : '<div class="mut">Selecciona un correo para leerlo.</div>'}
-        </div>
-      </div>`;
-  },
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn primary" onclick="saveCompensationConfig()">Aplicar y guardar retribución</button>
+              <button class="btn" onclick="analyzeCompensationWithAI()">Analizar impacto fiscal con IA</button>
+            </div>
+            <div class="ai-box" id="compAiAdvice">Ajusta tus importes para ver el desglose exacto de IRPF (Mod. 111 / Mod. 123), cotización RETA/SS, impacto en la caja del holding y provisión de cierre mensual.</div>
+          </div>
 
-  tram() {
-    return `
-      <div class="tb">
-        <button onclick="openTramModal()">+ Nuevo expediente o trámite</button>
-      </div>
-      <div class="wrap">
-        <table>
-          <thead><tr><th>Expediente / Trámite</th><th>Responsable</th><th>Estado</th><th>Acciones</th></tr></thead>
-          <tbody>
-            ${S.tram.map((t, i) => `
+          <div class="card">
+            <div class="card-title">Desglose Contable y Liquidación de Fin de Mes</div>
+            <table>
+              <thead>
+                <tr><th>Concepto Fiscal / Contable</th><th>Base Mensual</th><th>Impacto Caja</th></tr>
+              </thead>
+              <tbody id="fiscalBreakdownTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEGOCIOS -->
+      <section class="section" id="sec-negocios">
+        <div class="page-head">
+          <div>
+            <h2>Negocios y Dirección (12 Divisiones)</h2>
+            <p>Desglose completo de facturación, margen EBITDA, plantilla y ciclo operativo de cada filial</p>
+          </div>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
               <tr>
-                <td><strong>${t.t}</strong></td>
-                <td>${t.resp || 'Secretaría General'}</td>
-                <td><span class="pill ${t.e==='Completado'?'ok':t.e==='En curso'?'gold':'warn'}">${t.e}</span></td>
-                <td>
-                  <button class="sm g" onclick="advTram(${i})">Avanzar fase</button>
-                  <button class="sm r" onclick="S.tram.splice(${i},1);save();go()">Archivar</button>
-                </td>
-              </tr>`).join('')}
+                <th>División</th>
+                <th>Sector</th>
+                <th>Facturación Anual</th>
+                <th>Peso</th>
+                <th>Margen EBITDA</th>
+                <th>Plantilla</th>
+                <th>Estado Operativo</th>
+              </tr>
+            </thead>
+            <tbody id="divisionsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CUENTAS Y FLUJO -->
+      <section class="section" id="sec-cuentas">
+        <div class="page-head">
+          <div>
+            <h2>Cuentas Bancarias y Libro de Tesorería</h2>
+            <p>Saldos distribuidos por entidad y registro completo de cobros, pagos y liquidaciones</p>
+          </div>
+        </div>
+        <div class="kpi-grid" id="bankAccountsGrid"></div>
+        <div class="card">
+          <div class="card-title">Historial Completo de Movimientos</div>
+          <div id="allTxList"></div>
+        </div>
+      </section>
+
+      <!-- CORREO IA -->
+      <section class="section" id="sec-correo">
+        <div class="page-head">
+          <div>
+            <h2>Correo IA (Gemini)</h2>
+            <p>Comunicaciones ejecutivas generadas según el contexto horario, decisiones previas y estado del holding</p>
+          </div>
+          <button class="btn primary" onclick="generateNewAiEmail()">Solicitar nuevo despacho IA</button>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Bandeja de Entrada Ejecutiva</div>
+            <div id="emailList"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Lectura y Resolución con Consecuencias Reales</div>
+            <div id="emailDetail">Selecciona un correo de la bandeja para leerlo y decidir su ejecución.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRÁMITES -->
+      <section class="section" id="sec-tramites">
+        <div class="page-head">
+          <div>
+            <h2>Trámites, Firmas y Liquidaciones</h2>
+            <p>Expedientes pendientes de autorización ejecutiva con impacto directo en caja</p>
+          </div>
+        </div>
+        <div class="card" id="proceduresList"></div>
+      </section>
+
+      <!-- ESCOLTAS -->
+      <section class="section" id="sec-escoltas">
+        <div class="page-head">
+          <div>
+            <h2>Plantilla y Cobertura de Escoltas (24h)</h2>
+            <p>Turnos activos sincronizados con el reloj real del sistema</p>
+          </div>
+        </div>
+        <div class="card" id="securityScheduleCard"></div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section class="section" id="sec-ajustes">
+        <div class="page-head">
+          <div>
+            <h2>Ajustes, Persistencia Offline y Motor Gemini IA</h2>
+            <p>Configura tu clave de Google Gemini API para generación dinámica y persistencia local automática</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="form-grid">
+            <div>
+              <label>Clave API de Google Gemini (opcional, se guarda en localStorage)</label>
+              <input type="password" id="geminiApiKey" placeholder="AIzaSy..." />
+            </div>
+            <div>
+              <label>Modelo Gemini</label>
+              <select id="geminiModel">
+                <option value="gemini-2.5-flash">gemini-2.5-flash (Recomendado · Rápido)</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro (Análisis profundo)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn primary" onclick="saveApiSettings()">Guardar configuración IA</button>
+            <button class="btn" onclick="resetSimulation()">Reiniciar simulación desde cero</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">
+            Nota: Aunque cierres la pestaña o el navegador, el sistema guarda la marca temporal exacta. Al volver, calcula los minutos u horas reales transcurridos a velocidad 1x y genera los eventos correspondientes.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const DIVISIONS = [
+      { name: "Siderúrgica Corbacho", sector: "Industria", revenue: 240000000, margin: 0.145, staff: 1840 },
+      { name: "Supermercados CCM", sector: "Distribución", revenue: 185000000, margin: 0.068, staff: 2150 },
+      { name: "CCM Infraestructuras y Obras", sector: "Construcción", revenue: 112000000, margin: 0.092, staff: 920 },
+      { name: "CCM Inmobiliaria & Patrimonio", sector: "Inmobiliario", revenue: 94000000, margin: 0.340, staff: 210 },
+      { name: "CCM Energía y Renovables", sector: "Energía", revenue: 88000000, margin: 0.265, staff: 390 },
+      { name: "CCM Turismo & Hoteles", sector: "Turismo", revenue: 79000000, margin: 0.180, staff: 780 },
+      { name: "CCM Automoción y Flotas", sector: "Automoción", revenue: 74000000, margin: 0.085, staff: 460 },
+      { name: "CCM Logística Portuaria", sector: "Logística", revenue: 66000000, margin: 0.115, staff: 540 },
+      { name: "CCM Ingeniería Industrial", sector: "Industria", revenue: 58000000, margin: 0.155, staff: 410 },
+      { name: "CCM Alimentación Fresca", sector: "Distribución", revenue: 49000000, margin: 0.075, staff: 310 },
+      { name: "CCM Telecom & Sistemas", sector: "Tecnología", revenue: 38000000, margin: 0.220, staff: 175 },
+      { name: "CCM Capital & Participadas", sector: "Financiero", revenue: 32000000, margin: 0.410, staff: 108 }
+    ];
+
+    const STORAGE_KEY = "grupo_ccm_state_v2";
+
+    const DEFAULT_STATE = {
+      paused: false,
+      lastRealTimestamp: Date.now(),
+      simTimestamp: Date.now(),
+      stockPrice: 43.14,
+      stockOpen: 42.32,
+      cash: 198837113,
+      cashHistory: [196.4, 197.1, 197.0, 197.8, 198.2, 198.84],
+      personalWealth: 420000,
+      comp: {
+        salaryGross: 35000,
+        dividendsGross: 50000,
+        expenses: 4500,
+        taxMode: "consejero"
+      },
+      accruedMonth: {
+        grossRevenue: 92916667,
+        operatingCosts: 74800000,
+        vatCollected: 14850000,
+        vatDeductible: 11920000
+      },
+      transactions: [
+        { id: 1, title: "Pago proveedores · Siderúrgica Corbacho", detail: "Suministro bobina laminada · Bilbao", amount: -19660, time: "15:39:31" },
+        { id: 2, title: "Cobro operativo · CCM Automoción y Flotas", detail: "Liquidación contrato renting corporativo", amount: 55608, time: "15:39:29" },
+        { id: 3, title: "Cobro operativo · Siderúrgica Corbacho", detail: "Certificación entrega estructural", amount: 35713, time: "15:38:55" }
+      ],
+      emails: [
+        {
+          id: "em-1",
+          from: "Iñaki Mendizábal · CFO Grupo CCM",
+          subject: "Previsión cierre fiscal mensual y provisión IRPF / IVA",
+          time: "14:20",
+          unread: true,
+          body: "Gorka, te confirmo que el departamento fiscal ha integrado tu retribución mensual en la previsión de tesorería. Recuerda que al cerrar el mes contable se liquidan automáticamente las nóminas de los 8.293 empleados, las retenciones de IRPF (Mod. 111 y 123), el saldo neto de IVA (Mod. 303) y el pago fraccionado de Sociedades.",
+          options: [
+            { label: "Aprobar provisión conservadora (+1,5M€ reserva)", cashDelta: -1500000, reply: "Provisión aprobada. Se ha bloqueado 1,5M€ en cuenta de reserva fiscal." },
+            { label: "Mantener liquidación estándar", cashDelta: 0, reply: "Confirmado. Se aplicará el cálculo fiscal ordinario al cierre." }
+          ],
+          resolved: null
+        },
+        {
+          id: "em-2",
+          from: "Leire Echevarría · Directora Siderúrgica Corbacho",
+          subject: "Oferta cierre suministro energético Q1 con descuento 6,4%",
+          time: "11:45",
+          unread: true,
+          body: "Tenemos ventana hasta hoy para fijar cobertura eléctrica parcial de planta mediante CCM Energía y Renovables. Requiere depósito de garantía inmediato de 420.000 €, con ahorro estimado de 1,9M€ trimestrales.",
+          options: [
+            { label: "Autorizar cobertura (-420.000 € garantía)", cashDelta: -420000, reply: "Cobertura firmada. Tesorería ha ejecutado la transferencia de garantía." },
+            { label: "Rechazar y operar en mercado diario", cashDelta: 0, reply: "Desestimada la cobertura. Siderúrgica continuará indexada a pool diario." }
+          ],
+          resolved: null
+        }
+      ],
+      procedures: [
+        { id: "tr-1", title: "Firma mancomunada línea avales CCM Infraestructuras", dept: "Construcción", amount: -350000, status: "Pendiente" },
+        { id: "tr-2", title: "Liquidación dividendo interno CCM Inmobiliaria", dept: "Inmobiliario", amount: 1250000, status: "Pendiente" }
+      ],
+      selectedEmailId: "em-1"
+    };
+
+    let state = loadState();
+    let activeSection = "dashboard";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmtEur(n) {
+      return Math.round(n).toLocaleString("es-ES") + " €";
+    }
+
+    function fmtTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function fmtDateTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleDateString("es-ES") + " " + d.toLocaleTimeString("es-ES");
+    }
+
+    // Cálculo fiscal realista de retribución personal y obligaciones mensuales del holding
+    function calculateFiscalImpact(comp = state.comp) {
+      const salary = Number(comp.salaryGross) || 0;
+      const divs = Number(comp.dividendsGross) || 0;
+      const expenses = Number(comp.expenses) || 0;
+      const annualSalary = salary * 12;
+
+      // IRPF progresivo sobre rendimientos del trabajo / consejero
+      let irpfRate = 0.35;
+      if (comp.taxMode === "foral") {
+        if (annualSalary <= 30000) irpfRate = 0.22;
+        else if (annualSalary <= 60000) irpfRate = 0.31;
+        else if (annualSalary <= 120000) irpfRate = 0.39;
+        else if (annualSalary <= 250000) irpfRate = 0.44;
+        else irpfRate = 0.48;
+      } else {
+        if (annualSalary > 300000) irpfRate = 0.45;
+        else if (annualSalary > 150000) irpfRate = 0.41;
+        else if (annualSalary > 80000) irpfRate = 0.37;
+        else irpfRate = 0.35;
+      }
+
+      // Base del ahorro para dividendos (19% - 28%)
+      const annualDivs = divs * 12;
+      let divTaxRate = 0.19;
+      if (annualDivs > 300000) divTaxRate = 0.27;
+      else if (annualDivs > 200000) divTaxRate = 0.25;
+      else if (annualDivs > 50000) divTaxRate = 0.22;
+
+      const irpfSalary = salary * irpfRate;
+      const irpfDivs = divs * divTaxRate;
+      const retaWorker = Math.min(1450, Math.max(420, salary * 0.045));
+      const ssCompany = salary > 0 ? Math.min(1650, salary * 0.12) : 0;
+
+      const netPersonal = Math.max(0, salary - irpfSalary - retaWorker) + Math.max(0, divs - irpfDivs) + expenses;
+      const totalCompanyOutflow = salary + ssCompany + divs + expenses;
+      const totalPersonalTaxes = irpfSalary + irpfDivs + retaWorker + ssCompany;
+
+      // Obligaciones mensuales estructurales del grupo (8.293 empleados + impuestos corporativos)
+      const groupPayrollNet = 17850000;
+      const groupIrpfSs = 8420000;
+      const vatNetPayable = Math.max(0, state.accruedMonth.vatCollected - state.accruedMonth.vatDeductible);
+      const corpTaxInstallment = 2350000;
+      const fixedOverhead = 3180000;
+
+      const totalMonthCloseOutflow =
+        totalCompanyOutflow +
+        groupPayrollNet +
+        groupIrpfSs +
+        vatNetPayable +
+        corpTaxInstallment +
+        fixedOverhead;
+
+      return {
+        salary,
+        divs,
+        expenses,
+        irpfRate,
+        divTaxRate,
+        irpfSalary,
+        irpfDivs,
+        retaWorker,
+        ssCompany,
+        netPersonal,
+        totalCompanyOutflow,
+        totalPersonalTaxes,
+        groupPayrollNet,
+        groupIrpfSs,
+        vatNetPayable,
+        corpTaxInstallment,
+        fixedOverhead,
+        totalMonthCloseOutflow
+      };
+    }
+
+    // Simulación realista por minutos transcurridos (1x y catch-up offline)
+    function processElapsedMinutes(minutes, isCatchup = false) {
+      if (minutes <= 0) return;
+      let netDelta = 0;
+      let txCount = 0;
+      let newMails = 0;
+
+      const cappedSteps = Math.min(minutes, 720);
+      for (let i = 0; i < cappedSteps; i++) {
+        const stepTs = state.simTimestamp + (i + 1) * 60000;
+        const dt = new Date(stepTs);
+        const hour = dt.getHours();
+        const day = dt.getDay();
+        const isWeekend = day === 0 || day === 6;
+        const isBusinessHours = !isWeekend && hour >= 8 && hour <= 19;
+
+        const activityProb = isBusinessHours ? 0.24 : (isWeekend ? 0.03 : 0.06);
+        if (Math.random() < activityProb) {
+          const div = DIVISIONS[Math.floor(Math.random() * DIVISIONS.length)];
+          const isInflow = Math.random() < (isBusinessHours ? 0.56 : 0.45);
+          const scale = div.revenue / 100000000;
+          const amount = Math.round((12000 + Math.random() * 68000) * scale) * (isInflow ? 1 : -1);
+
+          state.cash += amount;
+          netDelta += amount;
+          txCount++;
+
+          if (isInflow) {
+            state.accruedMonth.grossRevenue += amount;
+            state.accruedMonth.vatCollected += Math.round(amount * 0.21);
+          } else {
+            state.accruedMonth.operatingCosts += Math.abs(amount);
+            state.accruedMonth.vatDeductible += Math.round(Math.abs(amount) * 0.21);
+          }
+
+          state.transactions.unshift({
+            id: Date.now() + i,
+            title: `${isInflow ? "Cobro operativo" : "Pago proveedores"} · ${div.name}`,
+            detail: `${div.sector} · Operación registrada en franja ${String(hour).padStart(2, "0")}:00h`,
+            amount,
+            time: fmtTime(stepTs)
+          });
+          if (state.transactions.length > 40) state.transactions.pop();
+        }
+
+        if (isBusinessHours && Math.random() < 0.012 && newMails < 3) {
+          newMails++;
+          const div = DIVISIONS[Math.floor(Math.random() * DIVISIONS.length)];
+          const cost = Math.round(80000 + Math.random() * 340000);
+          state.emails.unshift({
+            id: "em-" + stepTs,
+            from: `Dirección Operativa · ${div.name}`,
+            subject: `Autorización expediente operativo (${fmtEur(cost)})`,
+            time: fmtTime(stepTs).slice(0, 5),
+            unread: true,
+            body: `Durante la franja operativa de las ${fmtTime(stepTs).slice(0, 5)} se ha recibido propuesta contractual en ${div.name} (${div.sector}) por importe de ${fmtEur(cost)}. Requiere validación ejecutiva.`,
+            options: [
+              { label: `Aprobar operación (-${fmtEur(cost)})`, cashDelta: -cost, reply: `Operación aprobada y cargada en cuenta de ${div.name}.` },
+              { label: "Posponer a comité semanal", cashDelta: 0, reply: "Expediente aplazado sin impacto inmediato en caja." }
+            ],
+            resolved: null
+          });
+        }
+      }
+
+      state.simTimestamp += minutes * 60000;
+      const drift = (Math.random() - 0.48) * 0.14;
+      state.stockPrice = Math.max(25, +(state.stockPrice + drift).toFixed(2));
+      state.cashHistory.push(+(state.cash / 1000000).toFixed(2));
+      if (state.cashHistory.length > 18) state.cashHistory.shift();
+
+      if (isCatchup && minutes >= 2) {
+        const banner = document.getElementById("catchupBanner");
+        document.getElementById("catchupTitle").textContent = `Has estado fuera ${formatDuration(minutes)} (evolución real 1x calculada)`;
+        document.getElementById("catchupDesc").textContent =
+          `Se han procesado ${txCount} movimientos operativos con un saldo neto de ${netDelta >= 0 ? "+" : ""}${fmtEur(netDelta)} y ${newMails} correo(s) nuevo(s) en bandeja.`;
+        banner.classList.add("show");
+      }
+    }
+
+    function formatDuration(mins) {
+      if (mins < 60) return `${mins} min`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m ? `${h} h ${m} min` : `${h} h`;
+    }
+
+    function simulateAbsence(hours) {
+      processElapsedMinutes(hours * 60, true);
+      state.lastRealTimestamp = Date.now();
+      saveState();
+      renderAll();
+    }
+
+    function closeAccountingMonth() {
+      const f = calculateFiscalImpact();
+      state.cash -= f.totalMonthCloseOutflow;
+      state.personalWealth += f.netPersonal;
+
+      const nowStr = fmtTime(state.simTimestamp);
+      const entries = [
+        { title: "Retribución neta Gorka Corbacho (Sueldo + Dividendos + Dietas)", detail: "Transferencia personal tras retenciones", amount: -f.netPersonal },
+        { title: "Liquidación Hacienda (Mod. 111 / 123 IRPF + Mod. 303 IVA + IS)", detail: "Impuestos mensuales y retenciones directivas", amount: -(f.totalPersonalTaxes + f.groupIrpfSs + f.vatNetPayable + f.corpTaxInstallment) },
+        { title: "Nóminas plantilla (8.293 empleados) y estructura fija", detail: "Cierre mensual consolidado 12 divisiones", amount: -(f.groupPayrollNet + f.fixedOverhead) }
+      ];
+
+      entries.forEach((e, idx) => {
+        state.transactions.unshift({
+          id: Date.now() + idx + 100,
+          title: e.title,
+          detail: e.detail,
+          amount: e.amount,
+          time: nowStr
+        });
+      });
+
+      state.accruedMonth.vatCollected = 4200000;
+      state.accruedMonth.vatDeductible = 3450000;
+      state.cashHistory.push(+(state.cash / 1000000).toFixed(2));
+      saveState();
+      renderAll();
+      alert(`Mes contable cerrado.\nSalida total de caja: -${fmtEur(f.totalMonthCloseOutflow)}\nIngreso neto abonado en tu cuenta personal: +${fmtEur(f.netPersonal)}`);
+    }
+
+    function exportSnapshot() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `grupo-ccm-snapshot-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function togglePause() {
+      state.paused = true;
+      saveState();
+      renderHeader();
+    }
+
+    function resume1x() {
+      state.paused = false;
+      state.lastRealTimestamp = Date.now();
+      saveState();
+      renderHeader();
+    }
+
+    function switchSection(sec) {
+      activeSection = sec;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === sec));
+      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === "sec-" + sec));
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchSection(btn.dataset.sec));
+    });
+
+    function updateCompensationPreview() {
+      const previewComp = {
+        salaryGross: Number(document.getElementById("inpSalary").value) || 0,
+        dividendsGross: Number(document.getElementById("inpDividends").value) || 0,
+        expenses: Number(document.getElementById("inpExpenses").value) || 0,
+        taxMode: document.getElementById("inpTaxMode").value
+      };
+      const f = calculateFiscalImpact(previewComp);
+      const effRate = (f.salary + f.divs) > 0 ? ((f.totalPersonalTaxes / (f.salary + f.divs)) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("retCompanyCost").textContent = fmtEur(f.totalCompanyOutflow);
+      document.getElementById("retTaxWithheld").textContent = fmtEur(f.totalPersonalTaxes);
+      document.getElementById("retEffectiveRate").textContent = `Carga fiscal y SS efectiva: ${effRate}%`;
+      document.getElementById("retNetMonthly").textContent = fmtEur(f.netPersonal);
+      document.getElementById("retPersonalWealth").textContent = fmtEur(state.personalWealth);
+
+      const rows = [
+        ["Tu sueldo bruto consejero", fmtEur(f.salary), "-" + fmtEur(f.salary)],
+        [`IRPF retribución consejero (${(f.irpfRate * 100).toFixed(0)}%)`, fmtEur(f.salary), "Incluido en bruto (Mod. 111)"],
+        ["Cotización RETA / SS Empresa", fmtEur(f.salary), "-" + fmtEur(f.ssCompany)],
+        [`Dividendos a cuenta (IRPF ahorro ${(f.divTaxRate * 100).toFixed(0)}%)`, fmtEur(f.divs), "-" + fmtEur(f.divs)],
+        ["Gastos de representación y dietas", fmtEur(f.expenses), "-" + fmtEur(f.expenses)],
+        ["Nóminas netas plantilla (8.293 emp.)", "17.850.000 €", "-" + fmtEur(f.groupPayrollNet)],
+        ["IRPF y Seg. Social plantilla", "8.420.000 €", "-" + fmtEur(f.groupIrpfSs)],
+        ["Liquidación neta IVA mensual (Mod. 303)", fmtEur(f.vatNetPayable), "-" + fmtEur(f.vatNetPayable)],
+        ["Pago fraccionado Impuesto Sociedades", "2.350.000 €", "-" + fmtEur(f.corpTaxInstallment)],
+        ["Gastos fijos estructurales holding", "3.180.000 €", "-" + fmtEur(f.fixedOverhead)],
+        ["TOTAL SALIDA CAJA AL CERRAR MES", "Consolidado", "-" + fmtEur(f.totalMonthCloseOutflow)]
+      ];
+
+      document.getElementById("fiscalBreakdownTable").innerHTML = rows.map((r, i) => `
+        <tr style="${i === rows.length - 1 ? "font-weight:700;background:#f9fafb;" : ""}">
+          <td>${r[0]}</td><td>${r[1]}</td><td style="color:var(--red)">${r[2]}</td>
+        </tr>
+      `).join("");
+    }
+
+    function saveCompensationConfig() {
+      state.comp = {
+        salaryGross: Number(document.getElementById("inpSalary").value) || 0,
+        dividendsGross: Number(document.getElementById("inpDividends").value) || 0,
+        expenses: Number(document.getElementById("inpExpenses").value) || 0,
+        taxMode: document.getElementById("inpTaxMode").value
+      };
+      saveState();
+      renderAll();
+      alert("Retribución mensual actualizada. Se descontará junto con sus retenciones e impuestos al cerrar el mes.");
+    }
+
+    async function callGemini(promptText) {
+      const apiKey = localStorage.getItem("ccm_gemini_key") || "";
+      const model = localStorage.getItem("ccm_gemini_model") || "gemini-2.5-flash";
+      if (!apiKey) return null;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }]
+          })
+        });
+        const data = await res.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function analyzeCompensationWithAI() {
+      const box = document.getElementById("compAiAdvice");
+      box.textContent = "Analizando estructura retributiva y carga fiscal con IA...";
+      const f = calculateFiscalImpact();
+      const prompt = `Eres el director fiscal del holding IBEX 35 Grupo CCM en España. Analiza brevemente (máximo 120 palabras, tono ejecutivo realista) esta configuración mensual del Presidente Gorka Corbacho: sueldo bruto ${fmtEur(f.salary)}, dividendos ${fmtEur(f.divs)}, dietas ${fmtEur(f.expenses)}, salida total de caja ${fmtEur(f.totalCompanyOutflow)}, líquido neto ${fmtEur(f.netPersonal)}, cierre mensual total del holding ${fmtEur(f.totalMonthCloseOutflow)} frente a caja actual de ${fmtEur(state.cash)}.`;
+
+      const aiText = await callGemini(prompt);
+      if (aiText) {
+        box.textContent = aiText;
+      } else {
+        const ratio = ((f.totalCompanyOutflow * 12) / state.cash * 100).toFixed(2);
+        box.textContent = `Dictamen Fiscal CCM: Tu retribución anualizada supone un ${ratio}% de la tesorería actual (${fmtEur(state.cash)}). Combinar un sueldo fijo de ${fmtEur(f.salary)} (tributación general al ${(f.irpfRate * 100).toFixed(0)}%) con ${fmtEur(f.divs)} en dividendos (base del ahorro al ${(f.divTaxRate * 100).toFixed(0)}%) optimiza la carga fiscal frente a percibirlo íntegramente como salario. Añade tu clave Gemini en Ajustes para informes personalizados en tiempo real.`;
+      }
+    }
+
+    async function generateNewAiEmail() {
+      const div = DIVISIONS[Math.floor(Math.random() * DIVISIONS.length)];
+      const amount = Math.round(180000 + Math.random() * 950000);
+      const prompt = `Redacta un correo ejecutivo muy breve y realista (3 frases) dirigido a Gorka Corbacho, Presidente de Grupo CCM, desde la división ${div.name} (${div.sector}) sobre una decisión real de negocio con impacto de ${fmtEur(amount)}.`;
+      const body = (await callGemini(prompt)) ||
+        `Gorka, necesitamos tu luz verde para cerrar una operación estratégica en ${div.name} (${div.sector}) por importe de ${fmtEur(amount)}. El margen proyectado mejora el EBITDA divisional en 0,4 puntos, pero exige compromiso inmediato de tesorería.`;
+
+      const id = "em-" + Date.now();
+      state.emails.unshift({
+        id,
+        from: `Dirección General · ${div.name}`,
+        subject: `Decisión ejecutiva · ${div.name} (${fmtEur(amount)})`,
+        time: fmtTime(state.simTimestamp).slice(0, 5),
+        unread: true,
+        body,
+        options: [
+          { label: `Autorizar desembolso (-${fmtEur(amount)})`, cashDelta: -amount, reply: `Autorizado. Tesorería ha ejecutado el pago para ${div.name}.` },
+          { label: "Denegar operación", cashDelta: 0, reply: `Operación denegada. Se mantiene intacta la posición de caja.` }
+        ],
+        resolved: null
+      });
+      state.selectedEmailId = id;
+      saveState();
+      renderAll();
+    }
+
+    async function triggerAiMarketEvent() {
+      const div = DIVISIONS[Math.floor(Math.random() * DIVISIONS.length)];
+      const positive = Math.random() > 0.42;
+      const delta = Math.round(140000 + Math.random() * 620000) * (positive ? 1 : -1);
+      state.cash += delta;
+      state.cashHistory.push(+(state.cash / 1000000).toFixed(2));
+      if (state.cashHistory.length > 18) state.cashHistory.shift();
+
+      state.transactions.unshift({
+        id: Date.now(),
+        title: `${positive ? "Liquidación contrato" : "Ajuste extraordinario"} · ${div.name}`,
+        detail: `Evento operativo validado en tiempo real 1x (${div.sector})`,
+        amount: delta,
+        time: fmtTime(state.simTimestamp)
+      });
+      saveState();
+      renderAll();
+    }
+
+    function resolveEmail(emailId, optIdx) {
+      const mail = state.emails.find(e => e.id === emailId);
+      if (!mail || mail.resolved) return;
+      const opt = mail.options[optIdx];
+      mail.resolved = opt.reply;
+      mail.unread = false;
+      if (opt.cashDelta !== 0) {
+        state.cash += opt.cashDelta;
+        state.transactions.unshift({
+          id: Date.now(),
+          title: `Resolución correo · ${mail.subject}`,
+          detail: opt.reply,
+          amount: opt.cashDelta,
+          time: fmtTime(state.simTimestamp)
+        });
+      }
+      saveState();
+      renderAll();
+    }
+
+    function resolveProcedure(procId, approve) {
+      const p = state.procedures.find(x => x.id === procId);
+      if (!p || p.status !== "Pendiente") return;
+      p.status = approve ? "Aprobado" : "Rechazado";
+      if (approve) {
+        state.cash += p.amount;
+        state.transactions.unshift({
+          id: Date.now(),
+          title: `Trámite aprobado · ${p.title}`,
+          detail: p.dept,
+          amount: p.amount,
+          time: fmtTime(state.simTimestamp)
+        });
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderHeader() {
+      const diffPct = (((state.stockPrice - state.stockOpen) / state.stockOpen) * 100).toFixed(2);
+      document.getElementById("stockPrice").textContent = state.stockPrice.toFixed(2).replace(".", ",") + " €";
+      const stockVar = document.getElementById("stockVar");
+      stockVar.textContent = (diffPct >= 0 ? "+" : "") + String(diffPct).replace(".", ",") + "%";
+      stockVar.style.color = diffPct >= 0 ? "var(--green)" : "var(--red)";
+      document.getElementById("topCash").textContent = fmtEur(state.cash);
+      document.getElementById("simClockText").textContent = fmtDateTime(state.simTimestamp);
+
+      const dot = document.getElementById("liveDot");
+      const pill = document.getElementById("engineStatusPill");
+      dot.classList.toggle("paused", state.paused);
+      pill.textContent = state.paused ? "Pausado · Reloj detenido" : "Tiempo real 1x · Activo";
+      document.getElementById("btnPause").classList.toggle("active-mode", state.paused);
+      document.getElementById("btn1x").classList.toggle("active-mode", !state.paused);
+    }
+
+    function renderDashboard() {
+      const totalRev = DIVISIONS.reduce((a, b) => a + b.revenue, 0);
+      const totalStaff = DIVISIONS.reduce((a, b) => a + b.staff, 0);
+      const fiscal = calculateFiscalImpact();
+
+      document.getElementById("kpiRev").textContent = fmtEur(totalRev);
+      document.getElementById("kpiCash").textContent = fmtEur(state.cash);
+      document.getElementById("kpiStaff").textContent = totalStaff.toLocaleString("es-ES");
+      document.getElementById("kpiPendingClose").textContent = fmtEur(fiscal.totalMonthCloseOutflow);
+
+      const dt = new Date(state.simTimestamp);
+      const h = dt.getHours();
+      const d = dt.getDay();
+      const ctx = (d === 0 || d === 6) ? "Fin de semana · Actividad reducida" : (h >= 8 && h <= 19 ? "Franja laboral activa (1x)" : "Franja nocturna · Guardia operativa");
+      document.getElementById("scheduleContext").textContent = ctx;
+
+      const sectorMap = {};
+      DIVISIONS.forEach(div => { sectorMap[div.sector] = (sectorMap[div.sector] || 0) + div.revenue; });
+      const sectors = Object.entries(sectorMap).sort((a, b) => b[1] - a[1]);
+      document.getElementById("sectorSummary").innerHTML = sectors.map(([sec, val]) => {
+        const pct = ((val / totalRev) * 100).toFixed(1);
+        return `
+          <div class="div-row">
+            <div class="div-meta"><strong>${sec}</strong><span>${fmtEur(val)} · ${pct}%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join("");
+
+      const topDivs = [...DIVISIONS].sort((a, b) => b.revenue - a.revenue).slice(0, 6);
+      const maxRev = topDivs[0].revenue;
+      document.getElementById("rankingList").innerHTML = topDivs.map(div => `
+        <div class="div-row">
+          <div class="div-meta"><div><strong>${div.name}</strong> <span>· ${div.sector}</span></div><strong>${fmtEur(div.revenue)}</strong></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${(div.revenue / maxRev * 100).toFixed(1)}%"></div></div>
+        </div>
+      `).join("");
+
+      const renderTx = tx => `
+        <div class="tx-item">
+          <div>
+            <div class="tx-title">${tx.title}</div>
+            <div class="tx-sub">${tx.detail} · ${tx.time}</div>
+          </div>
+          <div class="tx-amt ${tx.amount >= 0 ? "pos" : "neg"}">${tx.amount >= 0 ? "+" : ""}${fmtEur(tx.amount)}</div>
+        </div>`;
+      document.getElementById("recentTxList").innerHTML = state.transactions.slice(0, 5).map(renderTx).join("");
+      document.getElementById("allTxList").innerHTML = state.transactions.map(renderTx).join("");
+
+      const pts = state.cashHistory;
+      const minV = Math.min(...pts) - 0.5;
+      const maxV = Math.max(...pts) + 0.5;
+      const coords = pts.map((v, i) => {
+        const x = (i / Math.max(1, pts.length - 1)) * 480 + 10;
+        const y = 150 - ((v - minV) / Math.max(0.1, maxV - minV)) * 125;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      document.getElementById("cashChart").innerHTML = `
+        <polyline fill="none" stroke="#b48628" stroke-width="3" points="${coords}" />
+      `;
+    }
+
+    function renderSubViews() {
+      const totalRev = DIVISIONS.reduce((a, b) => a + b.revenue, 0);
+      document.getElementById("divisionsTableBody").innerHTML = DIVISIONS.map(d => `
+        <tr>
+          <td><strong>${d.name}</strong></td>
+          <td>${d.sector}</td>
+          <td>${fmtEur(d.revenue)}</td>
+          <td>${((d.revenue / totalRev) * 100).toFixed(1)}%</td>
+          <td>${(d.margin * 100).toFixed(1)}%</td>
+          <td>${d.staff.toLocaleString("es-ES")}</td>
+          <td><span class="tag green">Operativa</span></td>
+        </tr>
+      `).join("");
+
+      const splits = [
+        { bank: "BBVA Corporativo · Cuenta Principal", share: 0.44 },
+        { bank: "Banco Santander · Tesorería Industrial", share: 0.27 },
+        { bank: "CaixaBank · Liquidez y Nóminas", share: 0.18 },
+        { bank: "Kutxabank · Reserva Fiscal Bilbao", share: 0.11 }
+      ];
+      document.getElementById("bankAccountsGrid").innerHTML = splits.map(s => `
+        <div class="card">
+          <div class="kpi-label">${s.bank}</div>
+          <div class="kpi-val" style="font-size:21px;margin-top:6px;">${fmtEur(state.cash * s.share)}</div>
+          <div class="kpi-sub">${(s.share * 100).toFixed(0)}% de la tesorería consolidada</div>
+        </div>
+      `).join("");
+
+      const unreadCount = state.emails.filter(e => e.unread).length;
+      document.getElementById("mailBadge").textContent = unreadCount;
+      document.getElementById("emailList").innerHTML = state.emails.map(e => `
+        <div class="tx-item" style="cursor:pointer;${e.id === state.selectedEmailId ? "border-color:var(--accent);background:var(--accent-soft);" : ""}"
+             onclick="state.selectedEmailId='${e.id}';saveState();renderSubViews();">
+          <div>
+            <div class="tx-title">${e.unread ? "● " : ""}${e.subject}</div>
+            <div class="tx-sub">${e.from} · ${e.time}</div>
+          </div>
+          <span class="tag ${e.resolved ? "green" : "amber"}">${e.resolved ? "Resuelto" : "Pendiente"}</span>
+        </div>
+      `).join("");
+
+      const sel = state.emails.find(e => e.id === state.selectedEmailId) || state.emails[0];
+      if (sel) {
+        document.getElementById("emailDetail").innerHTML = `
+          <div style="margin-bottom:10px;">
+            <strong>${sel.subject}</strong>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">De: ${sel.from} · ${sel.time}</div>
+          </div>
+          <p style="font-size:13.5px;line-height:1.55;margin-bottom:14px;">${sel.body}</p>
+          ${sel.resolved
+            ? `<div class="ai-box"><strong>Resolución aplicada:</strong> ${sel.resolved}</div>`
+            : `<div style="display:flex;gap:10px;flex-wrap:wrap;">${sel.options.map((o, idx) =>
+                `<button class="btn primary" onclick="resolveEmail('${sel.id}', ${idx})">${o.label}</button>`
+              ).join("")}</div>`
+          }
+        `;
+      }
+
+      const pendingProc = state.procedures.filter(p => p.status === "Pendiente").length;
+      document.getElementById("procBadge").textContent = pendingProc;
+      document.getElementById("proceduresList").innerHTML = state.procedures.map(p => `
+        <div class="tx-item">
+          <div>
+            <div class="tx-title">${p.title}</div>
+            <div class="tx-sub">${p.dept} · Impacto: ${p.amount >= 0 ? "+" : ""}${fmtEur(p.amount)}</div>
+          </div>
+          <div>
+            ${p.status === "Pendiente"
+              ? `<button class="btn primary" onclick="resolveProcedure('${p.id}', true)">Firmar</button>
+                 <button class="btn" onclick="resolveProcedure('${p.id}', false)">Rechazar</button>`
+              : `<span class="tag ${p.status === "Aprobado" ? "green" : "red"}">${p.status}</span>`}
+          </div>
+        </div>
+      `).join("");
+
+      const hour = new Date(state.simTimestamp).getHours();
+      const activeShift = hour >= 6 && hour < 14 ? "Turno Mañana (06:00 - 14:00)" : (hour >= 14 && hour < 22 ? "Turno Tarde (14:00 - 22:00)" : "Turno Noche (22:00 - 06:00)");
+      document.getElementById("securityScheduleCard").innerHTML = `
+        <p style="margin-bottom:12px;">Cobertura activa actual: <strong>${activeShift}</strong> · 3/3 dispositivos operativos.</p>
+        <table>
+          <thead><tr><th>Turno</th><th>Horario</th><th>Responsable</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>Mañana</td><td>06:00 - 14:00</td><td>Unidad Alfa · Bilbao / Sede Central</td><td><span class="tag green">Cubierto</span></td></tr>
+            <tr><td>Tarde</td><td>14:00 - 22:00</td><td>Unidad Bravo · Desplazamientos</td><td><span class="tag green">Cubierto</span></td></tr>
+            <tr><td>Noche</td><td>22:00 - 06:00</td><td>Unidad Charlie · Perímetro Residencial</td><td><span class="tag green">Cubierto</span></td></tr>
           </tbody>
         </table>
-      </div>`;
-  },
-
-  aj() {
-    const cfg = getCloudConfig();
-    return `
-      <div class="grid-2">
-        <div class="card form-grid" style="border-top:3px solid var(--gold)">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <h3>Sincronización en la Nube (Ordenador ↔ Móvil)</h3>
-            <span class="pill ${cfg.url ? 'ok' : 'warn'}">${cfg.url ? 'Conectado' : 'Sin configurar'}</span>
-          </div>
-          <p class="mut">Conecta una base de datos gratuita de <strong>Firebase Realtime Database</strong> para que tu usuario, contraseña, negocios, cuentas, escoltas y correos se sincronicen automáticamente entre tu ordenador y tu móvil.</p>
-          <label class="fld">URL de Firebase Realtime Database
-            <input id="fb-url" value="${cfg.url}" placeholder="https://tu-proyecto-default-rtdb.europe-west1.firebasedatabase.app">
-          </label>
-          <label class="fld">Token / Secreto de acceso (opcional, solo si tu base no está en modo prueba)
-            <input id="fb-sec" type="password" value="${cfg.secret}" placeholder="Opcional">
-          </label>
-          <div class="tb" style="margin:0">
-            <button class="gold" onclick="connectCloud()">Conectar y sincronizar</button>
-            <button class="g" onclick="pullFromCloud(false)">Traer de la nube</button>
-            <button class="g" onclick="pushToCloud(false)">Subir a la nube</button>
-            ${cfg.url ? `<button class="r" onclick="disconnectCloud()">Desconectar</button>` : ''}
-          </div>
-          <div style="border-top:1px solid var(--line);padding-top:.75rem;margin-top:.25rem">
-            <div class="mut" style="margin-bottom:.5rem"><strong>Copia de seguridad manual (JSON):</strong></div>
-            <div class="tb" style="margin:0">
-              <button class="sm g" onclick="exportBackup()">Exportar archivo de respaldo</button>
-              <button class="sm g" onclick="$('#imp-file').click()">Importar archivo</button>
-              <input id="imp-file" type="file" accept=".json" style="display:none" onchange="importBackup(event)">
-            </div>
-          </div>
-        </div>
-
-        <div class="card form-grid">
-          <h3>Identidad y Acceso al Portal</h3>
-          <label class="fld">Nombre corto del Holding<input id="a1" value="${S.name}"></label>
-          <label class="fld">Denominación completa<input id="a1b" value="${S.fullName}"></label>
-          <label class="fld">Titular de la sesión<input id="a2" value="${S.ceo}"></label>
-          <div class="form-row">
-            <label class="fld">Usuario<input id="a3" value="${S.user}"></label>
-            <label class="fld">Nueva contraseña<input id="a4" type="password" placeholder="Dejar vacía para mantener"></label>
-          </div>
-          <div class="tb" style="margin-top:.25rem">
-            <button onclick="saveSet()">Guardar ajustes</button>
-            <button class="r" onclick="resetAll()">Restablecer datos de fábrica</button>
-          </div>
-
-          <h3 style="margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--line)">Google Gemini AI (Correo Corporativo)</h3>
-          <label class="fld">Google Gemini API Key
-            <input id="a5" type="password" value="${S.geminiKey || ''}" placeholder="AIzaSy...">
-          </label>
-          <div>
-            <button class="g" onclick="S.geminiKey=$('#a5').value.trim();save();toast('Clave de Gemini AI guardada')">Guardar clave IA</button>
-          </div>
-        </div>
-      </div>`;
-  }
-};
-
-/* ACCIONES DE SINCRONIZACIÓN EN LA NUBE */
-async function connectCloud() {
-  const url = $('#fb-url').value.trim().replace(/\/+$/, '');
-  const sec = $('#fb-sec').value.trim();
-  if (!url || !url.startsWith('https://')) {
-    return toast('Introduce una URL válida de Firebase (https://...)');
-  }
-  localStorage.setItem(CLOUD_URL_KEY, url);
-  localStorage.setItem(CLOUD_KEY_KEY, sec);
-  const ok = await pullFromCloud(false);
-  if (ok) go('aj');
-}
-
-function disconnectCloud() {
-  localStorage.removeItem(CLOUD_URL_KEY);
-  localStorage.removeItem(CLOUD_KEY_KEY);
-  setCloudBadge('', 'Solo local');
-  go('aj');
-  toast('Sincronización en la nube desconectada');
-}
-
-function exportBackup() {
-  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `grupo-ccm-respaldo-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  toast('Archivo de respaldo descargado');
-}
-
-function importBackup(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      if (!parsed.user || !parsed.neg) throw new Error('Formato inválido');
-      S = { ...def(), ...parsed };
-      save();
-      syncNames();
-      go();
-      toast('Datos importados correctamente');
-    } catch {
-      toast('El archivo seleccionado no es válido');
+      `;
     }
-  };
-  reader.readAsText(file);
-}
 
-/* MODALES */
-function openModal(html) {
-  $('#modal-box').innerHTML = html;
-  $('#modal-bg').style.display = 'grid';
-}
-function closeModal() {
-  $('#modal-bg').style.display = 'none';
-}
+    function renderAll() {
+      document.getElementById("inpSalary").value = state.comp.salaryGross;
+      document.getElementById("inpDividends").value = state.comp.dividendsGross;
+      document.getElementById("inpExpenses").value = state.comp.expenses;
+      document.getElementById("inpTaxMode").value = state.comp.taxMode;
 
-function openNegModal(idx = null) {
-  const n = idx !== null ? S.neg[idx] : { n: '', sec: 'Inmobiliario', i: 15000000, e: 45, st: 'Activo', dir: '', dTel: '+34 610 300 101', dMail: '', sub: '', sTel: '+34 610 300 102', sMail: '' };
-  openModal(`
-    <h3>${idx !== null ? 'Editar división' : 'Nueva división del Holding CCM'}</h3>
-    <div class="form-grid">
-      <div class="form-row">
-        <label class="fld">Nombre de la empresa<input id="mn-n" value="${n.n}" placeholder="Ej. CCM Aviación"></label>
-        <label class="fld">Sector<input id="mn-s" value="${n.sec}" placeholder="Ej. Transporte"></label>
-      </div>
-      <div class="form-row">
-        <label class="fld">Ingresos anuales (€)<input id="mn-i" type="number" value="${n.i}"></label>
-        <label class="fld">Empleados<input id="mn-e" type="number" value="${n.e}"></label>
-      </div>
-      <div class="form-row">
-        <label class="fld">Director/a<input id="mn-d" value="${n.dir}" placeholder="Nombre y apellidos"></label>
-        <label class="fld">Tel. Director/a<input id="mn-dt" value="${n.dTel}"></label>
-      </div>
-      <label class="fld">Email Director/a<input id="mn-dm" value="${n.dMail}" placeholder="nombre@grupoccm.es"></label>
-      <div class="form-row">
-        <label class="fld">Subdirector/a<input id="mn-sb" value="${n.sub}" placeholder="Nombre y apellidos"></label>
-        <label class="fld">Tel. Subdirector/a<input id="mn-sbt" value="${n.sTel}"></label>
-      </div>
-      <label class="fld">Email Subdirector/a<input id="mn-sbm" value="${n.sMail}" placeholder="sub@grupoccm.es"></label>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="saveNegModal(${idx})">Guardar negocio</button>
-    </div>`);
-}
-function saveNegModal(idx) {
-  const name = $('#mn-n').value.trim();
-  if (!name) return toast('Indica el nombre de la empresa');
-  const obj = {
-    n: name,
-    sec: $('#mn-s').value.trim() || 'Diversificado',
-    i: Math.max(0, Number($('#mn-i').value) || 0),
-    e: Math.max(1, Number($('#mn-e').value) || 10),
-    st: idx !== null ? S.neg[idx].st : 'Activo',
-    dir: $('#mn-d').value.trim() || 'Por designar',
-    dTel: $('#mn-dt').value.trim() || '+34 610 000 000',
-    dMail: $('#mn-dm').value.trim() || 'direccion@grupoccm.es',
-    sub: $('#mn-sb').value.trim() || 'Por designar',
-    sTel: $('#mn-sbt').value.trim() || '+34 610 000 001',
-    sMail: $('#mn-sbm').value.trim() || 'subdireccion@grupoccm.es'
-  };
-  if (idx !== null) S.neg[idx] = obj; else S.neg.unshift(obj);
-  closeModal(); save(); go(); toast('División guardada correctamente');
-}
-
-function openDirModal() {
-  openModal(`
-    <h3>Incorporar Directivo al Holding</h3>
-    <div class="form-grid">
-      <label class="fld">Nombre completo<input id="md-n" placeholder="Ej. Pablo Mendoza Ortega"></label>
-      <label class="fld">Cargo<input id="md-c" placeholder="Ej. Director de Estrategia"></label>
-      <div class="form-row">
-        <label class="fld">Teléfono<input id="md-t" value="+34 600 110 099"></label>
-        <label class="fld">Salario anual (€)<input id="md-s" type="number" value="290000"></label>
-      </div>
-      <label class="fld">Correo corporativo<input id="md-m" placeholder="p.mendoza@grupoccm.es"></label>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="const n=$('#md-n').value.trim();if(!n)return;S.dir.push({n,c:$('#md-c').value||'Director',tel:$('#md-t').value,mail:$('#md-m').value||'dir@grupoccm.es',s:Number($('#md-s').value)||250000});closeModal();save();go();toast('Directivo incorporado')">Fichar</button>
-    </div>`);
-}
-
-function openGabModal() {
-  openModal(`
-    <h3>Añadir Miembro al Gabinete Personal</h3>
-    <div class="form-grid">
-      <label class="fld">Nombre completo<input id="mg-n" placeholder="Nombre y apellidos"></label>
-      <label class="fld">Cargo en el Gabinete<input id="mg-c" placeholder="Ej. Asesor Legal Privado"></label>
-      <label class="fld">Área<input id="mg-a" placeholder="Ej. Operaciones especiales"></label>
-      <div class="form-row">
-        <label class="fld">Teléfono<input id="mg-t" value="+34 600 900 010"></label>
-        <label class="fld">Correo<input id="mg-m" placeholder="asesor@grupoccm.es"></label>
-      </div>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="const n=$('#mg-n').value.trim();if(!n)return;S.gab.push({n,c:$('#mg-c').value||'Asesor',area:$('#mg-a').value||'Gabinete',tel:$('#mg-t').value,mail:$('#mg-m').value||'gabinete@grupoccm.es'});closeModal();save();go();toast('Añadido a tu gabinete')">Guardar</button>
-    </div>`);
-}
-
-function openDepModal() {
-  openModal(`
-    <h3>Nuevo Departamento Central</h3>
-    <div class="form-grid">
-      <label class="fld">Nombre del departamento<input id="mp-n" placeholder="Ej. Auditoría Interna"></label>
-      <label class="fld">Empleados iniciales<input id="mp-e" type="number" value="15"></label>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="const n=$('#mp-n').value.trim();if(!n)return;S.plan[n]=Math.max(1,Number($('#mp-e').value)||5);closeModal();save();go();toast('Departamento creado')">Crear</button>
-    </div>`);
-}
-
-function openCtaModal() {
-  openModal(`
-    <h3>Abrir Nueva Cuenta Bancaria</h3>
-    <div class="form-grid">
-      <label class="fld">Entidad y finalidad<input id="mc-b" placeholder="Ej. Bankinter · Cuenta Divisas"></label>
-      <label class="fld">Saldo inicial (€)<input id="mc-s" type="number" value="10000000"></label>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="const b=$('#mc-b').value.trim();if(!b)return;S.cta.push({b,x:'ES'+Math.floor(10+Math.random()*89)+' 0128 0019 '+Math.floor(1000+Math.random()*8999)+' '+Math.floor(1000+Math.random()*8999),s:Number($('#mc-s').value)||0});closeModal();save();go();toast('Cuenta abierta')">Abrir cuenta</button>
-    </div>`);
-}
-
-function openTransfModal() {
-  const opts = S.cta.map((c, i) => `<option value="${i}">${c.b} (${eur(c.s)})</option>`).join('');
-  openModal(`
-    <h3>Transferencia entre Cuentas CCM</h3>
-    <div class="form-grid">
-      <label class="fld">Cuenta origen<select id="mt-a">${opts}</select></label>
-      <label class="fld">Cuenta destino<select id="mt-b">${opts}</select></label>
-      <label class="fld">Importe (€)<input id="mt-v" type="number" value="1000000"></label>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="execTransf()">Ejecutar traspaso</button>
-    </div>`);
-}
-function execTransf() {
-  const a = +$('#mt-a').value, b = +$('#mt-b').value, v = Math.max(0, Number($('#mt-v').value) || 0);
-  if (a === b || !v) return toast('Selecciona cuentas distintas y un importe válido');
-  S.cta[a].s -= v; S.cta[b].s += v;
-  S.mov.unshift({ t: `Traspaso interno: ${S.cta[a].b.split('·')[0]} → ${S.cta[b].b.split('·')[0]}`, v: 0, f: 'Ahora' });
-  closeModal(); save(); go(); toast('Transferencia completada');
-}
-
-function openFamModal() {
-  openModal(`
-    <h3>Añadir Miembro de la Familia Propietaria</h3>
-    <div class="form-grid">
-      <label class="fld">Nombre y apellidos<input id="mf-n"></label>
-      <div class="form-row">
-        <label class="fld">Parentesco<input id="mf-r" placeholder="Ej. Primo / Hermana"></label>
-        <label class="fld">Cargo institucional<input id="mf-c" placeholder="Ej. Consejero/a"></label>
-      </div>
-      <div class="form-row">
-        <label class="fld">Teléfono<input id="mf-t" value="+34 600 000 010"></label>
-        <label class="fld">Correo<input id="mf-m" placeholder="familia@grupoccm.es"></label>
-      </div>
-      <label class="fld">Funciones<input id="mf-nt" placeholder="Responsabilidad en el Consejo"></label>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="const n=$('#mf-n').value.trim();if(!n)return;S.fam.push({n,rel:$('#mf-r').value||'Familia',cargo:$('#mf-c').value||'Consejero/a',tel:$('#mf-t').value,mail:$('#mf-m').value||'familia@grupoccm.es',nota:$('#mf-nt').value||'Miembro del Consejo Familiar'});closeModal();save();go();toast('Familiar añadido')">Guardar</button>
-    </div>`);
-}
-
-function openEscModal() {
-  openModal(`
-    <h3>Incorporar Escolta al Dispositivo</h3>
-    <div class="form-grid">
-      <label class="fld">Nombre del agente<input id="me-n"></label>
-      <div class="form-row">
-        <label class="fld">Turno asignado<select id="me-t"><option>Mañana</option><option>Tarde</option><option>Noche</option></select></label>
-        <label class="fld">Estado<select id="me-e"><option>De servicio</option><option>Libranza</option><option>Vacaciones</option></select></label>
-      </div>
-      <div class="form-row">
-        <label class="fld">Vehículo blindado<input id="me-v" value="Audi A8 L Security"></label>
-        <label class="fld">Teléfono<input id="me-tl" value="+34 699 100 020"></label>
-      </div>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="const n=$('#me-n').value.trim();if(!n)return;S.esc.push({n,puesto:'Escolta Personal',turno:$('#me-t').value,estado:$('#me-e').value,veh:$('#me-v').value,tel:$('#me-tl').value,dias:'Asignación directa'});closeModal();save();go();toast('Escolta incorporado')">Incorporar</button>
-    </div>`);
-}
-
-function openTramModal() {
-  openModal(`
-    <h3>Nuevo Trámite Corporativo</h3>
-    <div class="form-grid">
-      <label class="fld">Descripción del trámite<input id="mtr-t" placeholder="Ej. Adquisición solar logístico en Zaragoza"></label>
-      <label class="fld">Directivo responsable<input id="mtr-r" value="Lucía Ferrer Bayo"></label>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button onclick="const t=$('#mtr-t').value.trim();if(!t)return;S.tram.unshift({t,resp:$('#mtr-r').value,e:'Pendiente'});closeModal();save();go();toast('Trámite registrado')">Crear</button>
-    </div>`);
-}
-
-function openApiModal() {
-  openModal(`
-    <h3>Conectar Google Gemini AI</h3>
-    <p class="mut">Con tu API Key de Gemini, cualquier correo que envíes a tu padre, directivos, subdirectores o gabinete recibirá una respuesta realista generada por inteligencia artificial.</p>
-    <label class="fld">API Key de Gemini<input id="m-api" type="password" value="${S.geminiKey || ''}" placeholder="AIzaSy..."></label>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cerrar</button>
-      <button class="gold" onclick="S.geminiKey=$('#m-api').value.trim();save();closeModal();go('mail');toast('Clave de Gemini AI guardada')">Guardar clave</button>
-    </div>`);
-}
-
-function openComposeModal(toEmail = '', subj = '') {
-  const people = [
-    ...S.fam.map(f => ({ name: f.n, role: f.cargo, email: f.mail })),
-    ...S.dir.map(d => ({ name: d.n, role: d.c, email: d.mail })),
-    ...S.gab.map(g => ({ name: g.n, role: g.c, email: g.mail })),
-    ...S.neg.map(n => ({ name: n.dir, role: 'Director · ' + n.n, email: n.dMail }))
-  ];
-  openModal(`
-    <h3>Redactar Correo Corporativo</h3>
-    <div class="form-grid">
-      <label class="fld">Destinatario
-        <select id="mc-to">
-          ${people.map(p => `<option value="${p.email}" data-name="${p.name}" data-role="${p.role}" ${p.email === toEmail ? 'selected' : ''}>${p.name} — ${p.role}</option>`).join('')}
-        </select>
-      </label>
-      <label class="fld">Asunto<input id="mc-sub" value="${subj}" placeholder="Ej. Instrucciones para la junta del lunes"></label>
-      <label class="fld">Mensaje de ${S.ceo}<textarea id="mc-body" rows="5" placeholder="Escribe tu mensaje..."></textarea></label>
-    </div>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button class="gold" id="btn-send-mail" onclick="sendMailAI()">Enviar correo</button>
-    </div>`);
-}
-
-async function sendMailAI() {
-  const sel = $('#mc-to');
-  const opt = sel.options[sel.selectedIndex];
-  const toEmail = sel.value;
-  const toName = opt.dataset.name;
-  const toRole = opt.dataset.role;
-  const subj = $('#mc-sub').value.trim() || 'Consulta ejecutiva';
-  const body = $('#mc-body').value.trim();
-  if (!body) return toast('Escribe el contenido del correo');
-
-  const btn = $('#btn-send-mail');
-  btn.disabled = true;
-  btn.textContent = 'Enviando y esperando respuesta IA...';
-
-  let replyText = '';
-  if (S.geminiKey) {
-    try {
-      const prompt = `Eres ${toName}, ${toRole} en Grupo CCM (Corporación Corbacho Martínez), un gran holding empresarial español del IBEX 35 presidido por Lorenzo Martínez González, cuyo Subpresidente y heredero es ${S.ceo}. Responde de forma profesional, natural, ejecutiva y en español al siguiente correo electrónico que te acaba de enviar ${S.ceo}.\n\nAsunto: ${subj}\nMensaje de ${S.ceo}:\n${body}`;
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(S.geminiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      });
-      const data = await res.json();
-      replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    } catch (e) {
-      replyText = '';
+      renderHeader();
+      renderDashboard();
+      updateCompensationPreview();
+      renderSubViews();
     }
-  }
 
-  if (!replyText) {
-    replyText = `Estimado ${S.ceo},\n\nHe recibido tu correo sobre "${subj}". Me pongo de inmediato a coordinar con mi equipo las acciones necesarias y te reporto los avances hoy mismo.\n\n(Nota: Configura tu API Key de Google Gemini en "Correo IA" o "Ajustes" para recibir respuestas personalizadas generadas por IA).\n\nUn cordial saludo,\n${toName}\n${toRole} · Grupo CCM`;
-  }
-
-  const newId = Date.now();
-  S.mails.unshift({
-    id: newId,
-    from: toName,
-    role: toRole,
-    email: toEmail,
-    subj: 'Re: ' + subj,
-    date: 'Ahora mismo',
-    unread: true,
-    body: replyText + `\n\n--- Mensaje original de ${S.ceo} ---\n${body}`
-  });
-  selectedMailId = newId;
-  closeModal();
-  save();
-  go('mail');
-  toast(`Respuesta recibida de ${toName}`);
-}
-
-/* ACCIONES DE NEGOCIO Y FLUJO */
-function togNeg(i) {
-  S.neg[i].st = S.neg[i].st === 'Activo' ? 'Pausado' : 'Activo';
-  save(); go(); toast('Estado de la división actualizado');
-}
-function sellNeg(i) {
-  const n = S.neg[i];
-  openModal(`
-    <h3>Confirmar Venta de División</h3>
-    <p>¿Deseas vender <strong>${n.n}</strong> por una valoración de <strong>${eur(n.i * 1.45)}</strong>?</p>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button class="r" onclick="const v=S.neg[${i}].i*1.45;S.cta[0].s+=v;S.mov.unshift({t:'Desinversión: '+S.neg[${i}].n,v,f:'Ahora'});S.neg.splice(${i},1);closeModal();save();go();toast('Operación de venta cerrada')">Confirmar venta</button>
-    </div>`);
-}
-function delDir(i) {
-  const d = S.dir[i];
-  openModal(`
-    <h3>Cesar Directivo</h3>
-    <p>¿Confirmas el cese de <strong>${d.n}</strong> (${d.c}) con indemnización de <strong>${eur(d.s * 1.5)}</strong>?</p>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button class="r" onclick="const v=-S.dir[${i}].s*1.5;S.cta[0].s+=v;S.mov.unshift({t:'Indemnización cese: '+S.dir[${i}].n,v,f:'Ahora'});S.dir.splice(${i},1);closeModal();save();go();toast('Directivo cesado')">Confirmar cese</button>
-    </div>`);
-}
-function hire(k, d) {
-  S.plan[k] = Math.max(0, S.plan[k] + d);
-  save(); go();
-}
-function advTram(i) {
-  const ord = ['Pendiente', 'En curso', 'Completado'];
-  S.tram[i].e = ord[Math.min(2, ord.indexOf(S.tram[i].e) + 1)];
-  save(); go(); toast('Fase del trámite actualizada');
-}
-function closeMonth() {
-  let ing = 0;
-  S.neg.filter(n => n.st === 'Activo').forEach(n => ing += (n.i / 12) * (0.88 + Math.random() * 0.24) * 0.14);
-  const gas = S.dir.reduce((a, b) => a + b.s, 0) / 12 + Object.values(S.plan).reduce((a, b) => a + b, 0) * 2350;
-  S.cta[0].s += ing - gas;
-  S.mov.unshift(
-    { t: 'Margen operativo mensual consolidado', v: ing, f: 'Cierre mensual' },
-    { t: 'Nóminas centrales y estructura', v: -gas, f: 'Cierre mensual' }
-  );
-  S.cashHist.push(+(tot().caja / 1e6).toFixed(2));
-  save(); go(); toast('Cierre mensual contabilizado en tesorería');
-}
-
-function saveSet() {
-  S.name = $('#a1').value.trim() || S.name;
-  S.fullName = $('#a1b').value.trim() || S.fullName;
-  S.ceo = $('#a2').value.trim() || S.ceo;
-  S.user = $('#a3').value.trim() || S.user;
-  if ($('#a4').value) S.pass = $('#a4').value;
-  save(); syncNames(); go('aj'); toast('Ajustes guardados');
-}
-function resetAll() {
-  openModal(`
-    <h3>Restablecer Portal CCM</h3>
-    <p>Se restaurarán todas las divisiones, cuentas, escoltas y correos al estado inicial (usuario <strong>admin</strong> y clave <strong>1234</strong>).</p>
-    <div class="tb" style="justify-content:flex-end;margin:0">
-      <button class="g" onclick="closeModal()">Cancelar</button>
-      <button class="r" onclick="S=def();save();syncNames();closeModal();go('panel');toast('Datos restablecidos')">Restablecer</button>
-    </div>`);
-}
-
-/* NAVEGACIÓN Y SIMULACIÓN EN VIVO */
-function go(v) {
-  if (v) V = v;
-  const unreadCnt = S.mails.filter(m => m.unread).length;
-  $('#menu').innerHTML = NAV.map(([k, l]) => `
-    <button class="nav-btn ${k === V ? 'on' : ''}" onclick="go('${k}')">
-      <span>${l}</span>
-      ${k === 'mail' && unreadCnt ? `<span class="badge-cnt">${unreadCnt}</span>` : ''}
-    </button>`).join('');
-  const title = NAV.find(x => x[0] === V)[1];
-  $('#main').innerHTML = `
-    <div class="page-head">
-      <div>
-        <h2>${title}</h2>
-        <div class="mut">${S.fullName} · Sesión de ${S.ceo}</div>
-      </div>
-    </div>` + VW[V]();
-  syncNames();
-}
-
-function toggleSim() {
-  simRunning = !simRunning;
-  $('#btn-pause').textContent = simRunning ? 'Pausar' : 'Reanudar';
-  toast(simRunning ? 'Flujo financiero reanudado' : 'Flujo financiero en pausa');
-}
-function setSpeed(sp) {
-  simSpeed = sp;
-  [1, 5, 30].forEach(x => $('#spd-' + x).classList.toggle('gold', x === sp));
-  toast(`Velocidad de simulación: ${sp}x`);
-}
-
-// Tick de simulación financiera
-setInterval(() => {
-  if (!sessionStorage.getItem('ccm_ok') || !simRunning) return;
-  S.tick = Math.max(5, S.tick + (Math.random() - 0.485) * 0.14);
-  const diff = ((S.tick - S.tickBase) / S.tickBase) * 100;
-  $('#tick').textContent = S.tick.toFixed(2).replace('.', ',') + ' €';
-  const chg = $('#tick-chg');
-  chg.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(2).replace('.', ',') + '%';
-  chg.className = diff >= 0 ? 'up' : 'dn';
-
-  const activeNegs = S.neg.filter(n => n.st === 'Activo');
-  if (activeNegs.length) {
-    const pick = activeNegs[Math.floor(Math.random() * activeNegs.length)];
-    const isIn = Math.random() > 0.34;
-    const delta = (isIn ? 1 : -0.72) * (12000 + Math.random() * 48000) * simSpeed;
-    S.cta[0].s += delta;
-    S.cashHist.push(+(tot().caja / 1e6).toFixed(2));
-    if (S.cashHist.length > 24) S.cashHist.shift();
-    $('#live-cash').textContent = eur(tot().caja);
-    const kv = $('#kpi-cash-val');
-    if (kv) kv.textContent = eur(tot().caja);
-    if (Math.random() > 0.55) {
-      S.mov.unshift({
-        t: `${isIn ? 'Cobro operativo' : 'Pago proveedores'} · ${pick.n}`,
-        v: delta,
-        f: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-      });
-      S.mov = S.mov.slice(0, 40);
-      if (V === 'panel' || V === 'fin') go();
+    function saveApiSettings() {
+      localStorage.setItem("ccm_gemini_key", document.getElementById("geminiApiKey").value.trim());
+      localStorage.setItem("ccm_gemini_model", document.getElementById("geminiModel").value);
+      alert("Configuración de Gemini IA guardada localmente.");
     }
-  }
-  save();
-}, 2600);
 
-// Comprobación periódica de cambios remotos desde otro dispositivo (cada 10s)
-setInterval(() => {
-  if (cloudEndpoint()) pullFromCloud(true);
-}, 10000);
+    function resetSimulation() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderAll();
+    }
 
-/* LOGIN */
-function logout() {
-  sessionStorage.removeItem('ccm_ok');
-  show();
-}
-function show() {
-  const ok = sessionStorage.getItem('ccm_ok');
-  $('#login').style.display = ok ? 'none' : 'grid';
-  $('#app').style.display = ok ? 'grid' : 'none';
-  syncNames();
-  if (ok) {
-    [1, 5, 30].forEach(x => $('#spd-' + x).classList.toggle('gold', x === simSpeed));
-    go();
-  }
-}
-$('#lf').onsubmit = async e => {
-  e.preventDefault();
-  if (cloudEndpoint()) await pullFromCloud(true);
-  if ($('#u').value.trim() === S.user && $('#p').value === S.pass) {
-    sessionStorage.setItem('ccm_ok', '1');
-    $('#p').value = '';
-    $('#err').textContent = '';
-    show();
-  } else {
-    $('#err').textContent = 'Usuario o clave incorrectos.';
-  }
-};
+    (function initOfflineCatchup() {
+      const now = Date.now();
+      if (!state.paused && state.lastRealTimestamp) {
+        const elapsedMinutes = Math.floor((now - state.lastRealTimestamp) / 60000);
+        if (elapsedMinutes >= 1) {
+          processElapsedMinutes(elapsedMinutes, true);
+        }
+      }
+      state.lastRealTimestamp = now;
+      document.getElementById("geminiApiKey").value = localStorage.getItem("ccm_gemini_key") || "";
+      saveState();
+      renderAll();
+    })();
 
-// Arranque inicial: sincronizar si hay nube configurada
-(async () => {
-  if (cloudEndpoint()) await pullFromCloud(true);
-  show();
-})();
-</script>
+    let secondCounter = 0;
+    setInterval(() => {
+      if (state.paused) return;
+      state.simTimestamp += 1000;
+      state.lastRealTimestamp = Date.now();
+      secondCounter++;
+
+      if (secondCounter >= 60) {
+        secondCounter = 0;
+        processElapsedMinutes(1, false);
+        renderDashboard();
+        renderSubViews();
+      }
+      renderHeader();
+      saveState();
+    }, 1000);
+  </script>
 </body>
 </html>
