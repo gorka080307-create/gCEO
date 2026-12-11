@@ -17,3 +17,6 @@ Simulador de gestión de un holding del IBEX 35: negocios, directores, plantilla
 
 ## Novedades (tanda 5)
 Crisis económicas, huelgas y convenios, inspecciones de Hacienda, escándalos, riesgo político, OPAs hostiles de fondos rivales, seguros y asesoría, proyectos e I+D, sucursales en el extranjero, fusiones y escisiones, lujo y propiedades, cartera de acciones de competidores, evolución del patrimonio y registro de decisiones.
+
+## Escala Inditex (partida nueva)
+Ingresos de unos 44.000 M€ al año (≈330.000 empleados), beneficio de ≈495 M€ al mes y capitalización de ≈160.000 M€ (alrededor del 85 % de Inditex). La partida usa la clave `ccm_v6`; la anterior se ignora y los datos viejos de Firebase se sobrescriben.
