@@ -20,3 +20,7 @@ Crisis económicas, huelgas y convenios, inspecciones de Hacienda, escándalos, 
 
 ## Escala Inditex (partida nueva)
 Ingresos de unos 44.000 M€ al año (≈330.000 empleados), beneficio de ≈495 M€ al mes y capitalización de ≈160.000 M€ (alrededor del 85 % de Inditex). La partida usa la clave `ccm_v6`; la anterior se ignora y los datos viejos de Firebase se sobrescriben.
+
+
+## Avisos y app instalada
+Sube también `sw.js`, `manifest.webmanifest`, `icon-192.png` e `icon-512.png`. Los avisos funcionan al añadir el juego a la pantalla de inicio (iPhone) o al Dock (Mac). La campana de la barra superior los silencia o los activa en todos tus dispositivos. Sin un servidor de avisos, el iPhone solo avisa mientras la app esté abierta o en segundo plano reciente.
