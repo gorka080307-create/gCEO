@@ -1030,7 +1030,7 @@ sdItem=()=>{if(!SDSEL)return null;const L=sdCur().L;return SDSEL.k=='r'?L.rooms.
 SDI={x:0,y:1,w:2,h:3},
 sdGet=(it,k)=>Array.isArray(it)?it[SDI[k]]:it[k],
 sdPut=(it,k,v)=>{if(Array.isArray(it))it[SDI[k]]=v;else it[k]=v},
-sdBox=(it)=>({x:sdGet(it,'x'),y:sdGet(it,'y'),w:sdGet(it,'w'),h:sdGet(it,'h')}),
+sdBox=(it)=>({x:sdGet(it,'x'),y:sdGet(it,'y'),w:sdGet(it,'w'),h:sdGet(it,'h'),ov:Array.isArray(it)?false:sdIsOv(it)}),
 sdRedraw=(pn)=>{const c=sdCur(),e=document.getElementById('sdplan');if(e)e.innerHTML=sdDraw(c.F,c.L,SDE);if(pn){const p=document.getElementById('sdpanel');if(p)p.innerHTML=sdPanel()}},
 sdSet=(k,v)=>{sdPush();const it=(sdCust(),sdItem());if(!it)return;it[k]=v;sdChg();sdRedraw()},
 sdSetN=(k,v)=>{sdPush();const it=(sdCust(),sdItem());if(!it)return;v=Math.round(+v)||0;const b=sdBox(it);b[k]=v;const mn=2;b.w=Math.max(mn,Math.min(41,b.w));b.h=Math.max(mn,Math.min(24,b.h));b.x=Math.max(0,Math.min(41-b.w,b.x));b.y=Math.max(0,Math.min(24-b.h,b.y));['x','y','w','h'].forEach(q=>sdPut(it,q,b[q]));sdChg();sdRedraw(1)},
@@ -1054,8 +1054,9 @@ o+=`<div style="display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap">${num('X
 if(sk=='r')o+=`<div style="margin-top:.7rem"><b>Puertas</b> <span class="mut">(arrastra el rectángulo dorado o ajusta aquí)</span></div>${it.dr.map((d,i)=>`<div style="display:flex;gap:.4rem;align-items:center;margin-top:.35rem"><select onchange="sdDoor(${i},'s',this.value)">${[['n','Arriba'],['s','Abajo'],['w','Izquierda'],['e','Derecha']].map(q=>`<option value="${q[0]}" ${d.s==q[0]?'selected':''}>${q[1]}</option>`).join('')}</select><input type="number" min="6" max="94" step="5" value="${Math.round(d.t*100)}" onchange="sdDoor(${i},'t',Math.max(6,Math.min(94,this.value))/100)" style="width:5rem" title="Posición en el lado (%)"><span class="mut">%</span><button class="btn d" onclick="sdDoorDel(${i})" title="Quitar puerta">✕</button></div>`).join('')||'<div class="mut">Sin puertas.</div>'}<div class="tb">${B('+ Puerta',"sdDoorAdd()")}${B('Duplicar',"sdDup()")}</div>`;
 o+=`<div class="tb">${sk!='c'?B('Eliminar',"sdDel()",'d'):''}${B('Listo',"SDSEL=null;sdRedraw(1)")}</div>`;return o},
 sdObs=()=>{const L=sdCur().L;return[...L.rooms,L.c,...(L.v||[])]},
-sdHit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h,
-sdOver=(it,bx)=>sdObs().filter(o=>o!==it&&sdHit(bx,sdBox(o))),
+sdIsOv=a=>!!(a.ov||a.ex=='mine'),
+sdHit=(a,b)=>{if(!(a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h))return false;const A=sdIsOv(a),B=sdIsOv(b);if(!A&&!B||A&&B)return true;const e=A?a:b,r=A?b:a,cx=e.x+e.w/2,cy=e.y+e.h/2,px=Math.max(r.x,Math.min(r.x+r.w,cx)),py=Math.max(r.y,Math.min(r.y+r.h,cy));return((px-cx)/(e.w/2))**2+((py-cy)/(e.h/2))**2<.98},
+sdOver=(it,bx)=>sdObs().filter(o=>o!==it&&sdHit({...bx,ov:Array.isArray(it)?false:sdIsOv(it)},sdBox(o))),
 sdOk=(it,bx,ov0)=>sdOver(it,bx).every(o=>ov0.includes(o)),
 sdSnapB=(it,b,mode)=>{const T=sdObs().filter(o=>o!==it).map(sdBox);let r={...b};
 if(mode=='mv'){let bx=1.01,by=1.01;T.forEach(o=>{if(r.y<o.y+o.h+1&&o.y<r.y+r.h+1)[[o.x+o.w,r.x],[o.x-r.w,r.x],[o.x,r.x],[o.x+o.w-r.w,r.x]].forEach(([v,c])=>{const d=Math.abs(v-c);if(d<bx){bx=d;r.x=v}});if(r.x<o.x+o.w+1&&o.x<r.x+r.w+1)[[o.y+o.h,r.y],[o.y-r.h,r.y],[o.y,r.y],[o.y+o.h-r.h,r.y]].forEach(([v,c])=>{const d=Math.abs(v-c);if(d<by){by=d;r.y=v}})});r.x=Math.max(0,Math.min(41-r.w,r.x));r.y=Math.max(0,Math.min(24-r.h,r.y))}
